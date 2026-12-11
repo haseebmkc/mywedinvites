@@ -1,17 +1,17 @@
 <!DOCTYPE html><html lang="en-PK" class="scroll-smooth overflow-x-hidden"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mywedinvites — Unified Ivory Spatial Atelier</title>
-  <meta name="description" content="Explore wedding invitation suites, bid boxes, and Nikah booklets in an interactive spatial catalog. Compare displayed PKR pricing and prepare an order enquiry.">
+  <title>wedinvites | Wedding Cards in Pakistan</title>
+  <meta name="description" content="Shop wedding cards and bidboxes in Pakistan. wedinvites serves local and international customers, with shipping available worldwide.">
   <link rel="canonical" href="https://www.mywedinvites.com/spatial-storefront.html">
-  <meta property="og:title" content="mywedinvites — Unified Ivory Spatial Atelier">
-  <meta property="og:description" content="Explore invitation designs in an interactive spatial catalog or browse the product grid and prepare an order enquiry.">
+  <meta property="og:title" content="wedinvites | Wedding Cards in Pakistan">
+  <meta property="og:description" content="Wedding cards and bidboxes from Pakistan, serving local and international customers with worldwide shipping.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.mywedinvites.com/spatial-storefront.html">
-  <meta property="og:site_name" content="mywedinvites">
+  <meta property="og:site_name" content="wedinvites">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="mywedinvites — Unified Ivory Spatial Atelier">
-  <meta name="twitter:description" content="Explore invitation designs in an interactive spatial catalog or browse the product grid and prepare an order enquiry.">
+  <meta name="twitter:title" content="wedinvites | Wedding Cards in Pakistan">
+  <meta name="twitter:description" content="Wedding cards and bidboxes from Pakistan, serving local and international customers with worldwide shipping.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -146,7 +146,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-shadow: 0 20px 44px -12px rgba(28, 25, 23, 0.14), 0 4px 12px -2px rgba(28, 25, 23, 0.06);
     }
 
-    /* 1. Hero: Folded Card + Interactive 5D 360° Exploded View */
+    /* 1. Interactive 3D Exploded View */
     .exploded-perspective { perspective: 1400px; transform-style: preserve-3d; }
     .exploded-rig {
       transform-style: preserve-3d;
@@ -156,16 +156,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       transform-style: preserve-3d;
       will-change: transform;
     }
-    .folded-card-cover {
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .folded-card-open .folded-card-cover { transform: rotateY(-148deg); }
-    .folded-card-face { backface-visibility: hidden; }
-    .folded-card-back { backface-visibility: hidden; transform: rotateY(180deg); }
-
     /* 2. Elegant 3D Hinged Bid Box Opening */
     .bid-box-stage {
       perspective: 1400px;
@@ -279,12 +269,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       filter: drop-shadow(0 4px 8px rgba(110, 13, 43, 0.14));
     }
 
+    #spiral-cat-tabs {
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    #spiral-cat-tabs::-webkit-scrollbar { display: none; }
+    #spiral-cat-tabs .spiral-cat-btn {
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+
     #drawer-backdrop:not(.hidden) ~ #floating-whatsapp-btn,
     #whatsapp-modal.flex ~ #floating-whatsapp-btn {
       display: none;
     }
 
     @media (max-width: 640px) {
+      #hero { padding-bottom: 32px; }
+      #hero-content-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 12px;
+      }
+      #spiral-cat-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+      #spiral-cat-tabs .spiral-cat-btn { flex: 0 0 auto; }
+      #hero-content-grid > * { min-width: 0; }
+      #hero h1 { font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.08; }
+      #hero-description { font-size: 12px; line-height: 1.45; }
+      #exploded-stage { height: 240px; }
+      #hero-orbit-ring { width: min(176px, 100%); height: min(176px, 100%); }
+      #exploded-rig { width: min(150px, 100%); height: 117px; }
+      #exploded-controls { padding: 10px; }
+      #exploded-controls button,
+      #exploded-controls a { padding: 8px; font-size: 11px; }
+      #hero-layer-specs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      #hero-layer-specs::-webkit-scrollbar { display: none; }
+      #hero-layer-specs > span { flex: 0 0 auto; font-size: 10px; }
       .orbit-ring-outer,
       .orbit-ring-inner {
         animation: none;
@@ -312,21 +341,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-ivory-canvas border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
-      <a href="#hero" class="flex items-baseline gap-gutter-sm shrink-0">
-        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-espresso-charcoal">mywedinvites</span>
-        <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-light-primary">Spatial Atelier</span>
+      <a href="#hero" class="flex flex-col items-start gap-0.5 shrink-0">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-espresso-charcoal">wedinvites</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">wedding cards &amp; bidboxes</span>
       </a>
-
-      <nav aria-label="Primary sections" class="hidden lg:flex items-center gap-gutter-lg">
-        <a href="#hero" class="font-label text-label-md text-light-on-surface-variant hover:text-espresso-charcoal transition-colors duration-state-change">Exploded Suite</a>
-        <a href="#unboxer" class="font-label text-label-md text-light-on-surface-variant hover:text-espresso-charcoal transition-colors duration-state-change">Bid Box Unboxer</a>
-        <a href="#catalog" class="font-label text-label-md text-light-on-surface-variant hover:text-espresso-charcoal transition-colors duration-state-change">5D Spatial Orbit</a>
-      </nav>
 
       <button id="header-cart-btn" type="button" aria-label="Open selection and estimated PKR subtotal" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-champagne-gold transition-colors duration-state-change shrink-0">
         <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shopping_bag</span>
         <span id="header-cart-count" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-champagne-gold text-espresso-charcoal font-mono text-label-md tabular-nums">2</span>
-        <span id="header-cart-subtotal" class="font-mono text-mono-md text-espresso-charcoal tabular-nums">PKR 192,500</span>
+        <span id="header-cart-subtotal" class="hidden sm:inline font-mono text-mono-md text-espresso-charcoal tabular-nums">PKR 192,500</span>
       </button>
     </div>
   </header>
@@ -334,33 +357,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <main class="relative z-10 pb-24 lg:pb-section">
 
     <!-- =================================================================== -->
-    <!-- 1. UNIFIED HERO: FOLDED CARD + INTERACTIVE 3D EXPLODED VIEW         -->
+    <!-- 1. WEDINVITES HERO: INTERACTIVE 3D EXPLODED VIEW                   -->
     <!-- =================================================================== -->
     <section id="hero" class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl pt-gutter-xl pb-section">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div id="hero-content-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
-        <!-- Left Editorial Copy & Mode Switch -->
+        <!-- Brand Copy & Layer Controls -->
         <div class="lg:col-span-5 flex flex-col gap-gutter-md">
           <div class="inline-flex items-center gap-gutter-sm">
             <span class="w-6 h-px bg-champagne-gold"></span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Unified Spatial &amp; Editorial Atelier</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Handcrafted in Pakistan</span>
           </div>
 
           <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-espresso-charcoal text-balance">
-            Unfold &amp; Deconstruct Every Heirloom Layer
+            Wedding Cards in Pakistan
           </h1>
 
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-            Switch between the tactile Folded Invitation and the 3D Exploded Layer Stack to inspect 600gsm cotton stock, translucent vellum, and 24k hot-stamped foil.
+          <p id="hero-description" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            Shop handcrafted wedding cards and bidboxes. We serve customers in Pakistan and internationally, with shipping available worldwide.
           </p>
 
-          <!-- Mode Switch: Exploded 3D View vs Folded Card -->
-          <div class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant self-start">
-            <button id="hero-mode-exploded" type="button" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-espresso-charcoal font-label text-label-md paper-shadow-sm transition-colors duration-state-change">3D Exploded View</button>
-            <button id="hero-mode-folded" type="button" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md hover:text-espresso-charcoal transition-colors duration-state-change">Folded Card Flip</button>
-          </div>
-
-          <!-- Exploded Slider Controls (visible in Exploded mode) -->
+          <!-- Layer Controls -->
           <div id="exploded-controls" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant paper-shadow-sm flex flex-col gap-gutter-sm">
             <div class="flex items-center justify-between">
               <label for="explode-slider" class="font-label text-label-md text-light-primary">Layer Separation</label>
@@ -373,18 +390,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
               <button id="hero-360-btn" type="button" aria-pressed="true" class="px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-champagne-gold text-espresso-charcoal font-label text-label-md inline-flex items-center gap-1.5 hover:bg-light-surface-container-low transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">360</span>
-                <span id="hero-360-label">360° 5D Spin: On</span>
+                <span id="hero-360-label">360° Spin: On</span>
               </button>
               <a href="#catalog" class="px-gutter-md py-2.5 rounded-DEFAULT border border-light-outline-variant text-espresso-charcoal font-label text-label-md hover:border-champagne-gold transition-colors duration-state-change">
-                Browse Spiral Catalog
+                Browse Catalog
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Right Interactive Stage (Exploded 3D Stack OR Folded Card) -->
+        <!-- Interactive 3D Layer Stack -->
         <div class="lg:col-span-7 flex flex-col items-center gap-gutter-md">
-          <!-- Mode A: 5D 360° Exploded View -->
           <div id="hero-exploded-panel" class="w-full flex flex-col items-center gap-gutter-md">
             <div id="exploded-stage" class="exploded-perspective w-full max-w-[540px] h-[380px] sm:h-[420px] flex items-center justify-center relative select-none cursor-grab active:cursor-grabbing">
               <div id="hero-orbit-ring" aria-hidden="true" class="pointer-events-none absolute w-[320px] sm:w-[390px] h-[320px] sm:h-[390px] rounded-full border border-dashed border-champagne-gold/45"></div>
@@ -405,42 +421,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <div class="hero-foil-sheen card-foil-sheen absolute inset-0"></div>
                 </div>
                 <div data-layer-idx="4" class="exploded-layer absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-champagne-gold border-2 border-ivory-canvas flex items-center justify-center paper-shadow-lg overflow-hidden">
-                  <span class="font-headline italic text-headline-sm text-espresso-charcoal">M&amp;W</span>
+                  <span class="font-label text-label-sm text-espresso-charcoal whitespace-nowrap">wedinvites</span>
                   <div class="hero-foil-sheen card-foil-sheen absolute inset-0"></div>
                 </div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <div id="hero-layer-specs" class="flex flex-wrap items-center justify-center gap-gutter-sm">
               <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">01 · 600gsm Envelope</span>
               <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">02 · 180gsm Vellum</span>
               <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">03 · 24k Foil Plate</span>
               <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">04 · Arch Insert</span>
               <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">05 · Brass Wax Seal</span>
-            </div>
-          </div>
-
-          <!-- Mode B: Folded Card Flip -->
-          <div id="hero-folded-panel" class="hidden w-full max-w-[540px] exploded-perspective">
-            <div id="folded-card-wrapper" class="relative rounded-md bg-light-surface-container-lowest border border-light-outline-variant paper-shadow-lg p-gutter-lg sm:p-gutter-xl min-h-[340px] flex flex-col justify-between">
-              <div class="border border-champagne-gold/40 rounded-sm p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md bg-ivory-canvas/40">
-                <span class="font-label text-label-md text-light-primary">3-Step Custom Order Process</span>
-                <h2 class="font-headline text-headline-md text-espresso-charcoal">Curate, Proof on WhatsApp, Press &amp; Deliver</h2>
-                <p class="font-body text-body-md text-light-on-surface-variant">Select your suites in the Spiral Catalog, review specs in the Atelier Inspector, and receive digital calligraphy proofs via WhatsApp.</p>
-                <button id="folded-close-btn" type="button" class="self-start font-label text-label-md text-light-primary underline">Close Cover</button>
-              </div>
-              <div id="folded-card-cover-trigger" role="button" tabindex="0" class="folded-card-cover absolute inset-0 rounded-md cursor-pointer">
-                <div class="folded-card-face absolute inset-0 rounded-md bg-light-surface-container-low border border-champagne-gold/60 paper-shadow-lg p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center">
-                  <div class="w-20 h-20 rounded-full bg-champagne-gold/15 border border-champagne-gold flex items-center justify-center">
-                    <span class="font-headline italic text-headline-md text-light-primary">M&amp;W</span>
-                  </div>
-                  <p class="font-headline text-headline-md text-espresso-charcoal">A Celebration of Union</p>
-                  <span class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-espresso-charcoal">Tap to Unfold Card</span>
-                </div>
-                <div class="folded-card-back absolute inset-0 rounded-md bg-light-surface-container border border-light-outline-variant p-gutter-lg flex items-center justify-center">
-                  <span class="font-headline italic text-headline-sm text-light-primary">Bismillah-ir-Rahman-ir-Rahim</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -454,14 +446,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Interactive Bid Box Unboxer · 5 Collections</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Explore Our Collections</span>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-espresso-charcoal">
-              Unbox Any Collection Box
+              Find Your Collection
             </h2>
           </div>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
-            Tap any of the five keepsake Bid Boxes to lift its brass-clasped lid, sync the 5D Spatial Orbit below, or open its full category page.
-          </p>
         </div>
 
         <div id="unboxer-boxes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-16 pt-16 max-w-[1060px] mx-auto">
@@ -471,18 +460,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. 4D CIRCULAR SPATIAL ORBIT CATALOG + RIGHT-SIDE INSPECTOR & CART  -->
+    <!-- 3. PRODUCT CATALOG + RIGHT-SIDE INSPECTOR & CART                   -->
     <!-- =================================================================== -->
     <section id="catalog" class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl pt-section">
       <div class="flex flex-col lg:flex-row gap-gutter-xl lg:items-start">
 
-        <!-- Left / Main Larger 4D Circular Spatial Orbit Stage -->
+        <!-- Main Catalog Stage -->
         <div class="w-full lg:flex-1 min-w-0 flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
-              <span id="spiral-cat-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Spatial Catalog · All Categories</span>
+              <span id="spiral-cat-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Browse by Category</span>
               <h2 id="catalog-view-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-espresso-charcoal">
-                Spatial Product Orbit
+                Catalog
               </h2>
             </div>
 
@@ -491,15 +480,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button id="catalog-orbit-btn" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-espresso-charcoal font-label text-label-md paper-shadow-sm transition-colors duration-state-change">3D Orbit</button>
                 <button id="catalog-grid-btn" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md hover:text-espresso-charcoal transition-colors duration-state-change">Grid View</button>
               </div>
-              <button id="petals-toggle-btn" type="button" aria-pressed="true" aria-label="Turn ambient petals off" class="px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-espresso-charcoal font-label text-label-md inline-flex items-center gap-1.5 hover:border-champagne-gold transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">spa</span>
-                <span id="petals-toggle-label">Petals: On</span>
-              </button>
               <div id="orbit-nav-controls" class="flex flex-wrap items-center gap-gutter-sm">
-                <button id="orbit-auto-btn" type="button" aria-pressed="true" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-champagne-gold text-espresso-charcoal font-label text-label-md inline-flex items-center gap-1.5 hover:bg-light-surface-container-low transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed">
-                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">360</span>
-                <span id="orbit-auto-label">5D Orbit: On</span>
-                </button>
                 <button id="spiral-prev-btn" type="button" aria-label="Rotate orbit left" class="w-10 h-10 rounded-full border border-light-outline-variant text-espresso-charcoal hover:border-champagne-gold inline-flex items-center justify-center">
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
               </button>
@@ -520,8 +501,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" role="tab" aria-selected="false" data-spiral-cat="Nikah Booklet Set" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Nikah Booklet Set</button>
           </div>
 
-          <!-- Larger 5D Circular Spatial Orbit Viewport -->
-          <div id="spiral-viewport-box" tabindex="0" role="region" aria-label="5D Circular Spatial Product Orbit. Click or use Left and Right arrow keys to swipe." class="spiral-viewport relative h-[640px] sm:h-[720px] w-full flex items-center justify-center overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low paper-shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <!-- Interactive Product Orbit Viewport -->
+          <div id="spiral-viewport-box" tabindex="0" role="region" aria-label="Product catalog orbit. Click or use Left and Right arrow keys to browse." class="spiral-viewport relative h-[640px] sm:h-[720px] w-full flex items-center justify-center overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low paper-shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
             <!-- Concentric 5D Astrolabe Orbital Rings -->
             <div id="orbit-ring-outer" aria-hidden="true" class="orbit-ring-outer pointer-events-none absolute w-[540px] sm:w-[700px] h-[540px] sm:h-[700px] rounded-full border border-champagne-gold/35"></div>
             <div id="orbit-ring-inner" aria-hidden="true" class="orbit-ring-inner pointer-events-none absolute w-[360px] sm:w-[460px] h-[360px] sm:h-[460px] rounded-full border border-dashed border-champagne-gold/30"></div>
@@ -824,10 +805,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <a
     id="floating-whatsapp-btn"
-    href="https://wa.me/923204450966?text=Assalam-o-Alaikum%20MyWedInvites%2C%20I%20would%20like%20to%20know%20more%20about%20your%20wedding%20invitations%20and%20pricing."
+    href="https://wa.me/923204450966?text=Assalam-o-Alaikum%20wedinvites%2C%20I%20would%20like%20to%20know%20more%20about%20your%20wedding%20invitations%20and%20pricing."
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Message MyWedInvites on WhatsApp"
+    aria-label="Message wedinvites on WhatsApp"
     class="fixed right-4 bottom-20 lg:right-6 lg:bottom-6 z-[60] inline-flex items-center gap-2 rounded-full bg-success px-4 py-3 font-label text-label-md text-white paper-shadow-lg transition-colors hover:bg-espresso-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold"
   >
     <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true" focusable="false">
@@ -928,32 +909,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return result;
       }
 
-      // Hero Mode Toggle (Exploded vs Folded)
-      const modeExplodedBtn = document.getElementById('hero-mode-exploded');
-      const modeFoldedBtn = document.getElementById('hero-mode-folded');
-      const explodedPanel = document.getElementById('hero-exploded-panel');
-      const foldedPanel = document.getElementById('hero-folded-panel');
-      const explodedControls = document.getElementById('exploded-controls');
-
-      modeExplodedBtn.addEventListener('click', () => {
-        explodedPanel.classList.remove('hidden');
-        explodedControls.classList.remove('hidden');
-        foldedPanel.classList.add('hidden');
-        modeExplodedBtn.className = 'px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-espresso-charcoal font-label text-label-md paper-shadow-sm transition-colors duration-state-change';
-        modeFoldedBtn.className = 'px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md hover:text-espresso-charcoal transition-colors duration-state-change';
-      });
-      modeFoldedBtn.addEventListener('click', () => {
-        explodedPanel.classList.add('hidden');
-        explodedControls.classList.add('hidden');
-        foldedPanel.classList.remove('hidden');
-        modeFoldedBtn.className = 'px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-espresso-charcoal font-label text-label-md paper-shadow-sm transition-colors duration-state-change';
-        modeExplodedBtn.className = 'px-gutter-md py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md hover:text-espresso-charcoal transition-colors duration-state-change';
-      });
-
-      const foldedWrapper = document.getElementById('folded-card-wrapper');
-      document.getElementById('folded-card-cover-trigger').addEventListener('click', () => foldedWrapper.classList.add('folded-card-open'));
-      document.getElementById('folded-close-btn').addEventListener('click', () => foldedWrapper.classList.remove('folded-card-open'));
-
       // 5D 360° Exploded View Scrubber & Gyroscopic Stage
       const slider = document.getElementById('explode-slider');
       const pctLabel = document.getElementById('explode-pct-label');
@@ -991,7 +946,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         hero360Btn.addEventListener('click', () => {
           hero360Enabled = !hero360Enabled;
           hero360Btn.setAttribute('aria-pressed', hero360Enabled ? 'true' : 'false');
-          hero360Label.textContent = hero360Enabled ? '360° 5D Spin: On' : '360° 5D Spin: Off';
+          hero360Label.textContent = hero360Enabled ? '360° Spin: On' : '360° Spin: Off';
         });
       }
       if (heroStage) {
@@ -1117,7 +1072,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <!-- Exterior Velvet Face -->
                     <div class="bid-box-lid-face absolute inset-0 rounded-lg bg-espresso-charcoal border-2 border-champagne-gold p-2.5 paper-shadow-lg overflow-hidden">
                       <div class="w-full h-full rounded-md border border-champagne-gold/40 flex flex-col items-center justify-center gap-1.5 px-3 text-center relative">
-                        <span class="w-9 h-9 rounded-full bg-champagne-gold/15 border border-champagne-gold flex items-center justify-center font-headline text-label-md text-champagne-gold">M&amp;W</span>
+                        <span class="w-auto h-9 px-2 rounded-full bg-champagne-gold/15 border border-champagne-gold flex items-center justify-center font-label text-label-sm text-champagne-gold whitespace-nowrap">wedinvites</span>
                         <span class="font-headline text-title-md text-champagne-gold tracking-wide">${escapeHTML(item.title)}</span>
                         <span class="font-label text-label-md text-ivory-canvas/85 uppercase tracking-wider">${escapeHTML(item.sub)}</span>
                         <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-12 h-2.5 rounded-b-sm bg-champagne-gold border border-espresso-charcoal"></span>
@@ -1156,7 +1111,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         spiralIdx = 0;
         currentAngle = 0;
         targetAngle = 0;
-        document.getElementById('spiral-cat-eyebrow').textContent = 'Spatial Catalog · ' + (cat === 'All' ? 'All Categories' : cat);
+        document.getElementById('spiral-cat-eyebrow').textContent = 'Catalog · ' + (cat === 'All' ? 'All Categories' : cat);
 
         document.querySelectorAll('.spiral-cat-btn').forEach(b => {
           const act = b.dataset.spiralCat === cat;
@@ -1539,7 +1494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const sub = cart.reduce((s, c) => s + getProd(c.id).rate * c.qty, 0);
         const eventLines = catEvents.map((ev, i) => `Event ${i + 1}: ${ev.name} | Date: ${ev.date}${ev.time ? ' | Time: ' + ev.time : ''} | Venue: ${ev.venue}`);
         const lines = [
-          'Assalam-o-Alaikum mywedinvites Atelier,',
+          'Assalam-o-Alaikum wedinvites,',
           ...cart.map((c, i) => `${i + 1}. ${getProd(c.id).title} — ${c.qty} × ${formatPKR(getProd(c.id).rate)} = ${formatPKR(getProd(c.id).rate * c.qty)}`),
           `Estimated Subtotal: ${formatPKR(sub)}`,
           `Bride: ${document.getElementById('cp-bride-name').value}`,
@@ -1794,11 +1749,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // 5D Pointer Spatial Tilt + Continuous 60fps Circular Orbit + Stop on Click/Keyboard
+      // Auto orbit stops on the first pointer, touch, or keyboard interaction.
       const viewportBox = document.getElementById('spiral-viewport-box');
       const orbitPlane = document.getElementById('spiral-stage');
-      const orbitAutoBtn = document.getElementById('orbit-auto-btn');
-      const orbitAutoLabel = document.getElementById('orbit-auto-label');
       const catalogOrbitBtn = document.getElementById('catalog-orbit-btn');
       const catalogGridBtn = document.getElementById('catalog-grid-btn');
       const catalogGridStage = document.getElementById('catalog-grid-stage');
@@ -1821,7 +1774,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         catalogGridStage.classList.toggle('grid', gridActive);
         orbitNavControls.classList.toggle('hidden', gridActive);
         orbitNavControls.classList.toggle('flex', !gridActive);
-        catalogViewTitle.textContent = gridActive ? 'Product Catalog' : 'Spatial Product Orbit';
+        catalogViewTitle.textContent = 'Catalog';
       }
 
       catalogOrbitBtn.addEventListener('click', () => setCatalogView('orbit'));
@@ -1830,8 +1783,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function stopAutoOrbit() {
         if (!autoOrbitEnabled) return;
         autoOrbitEnabled = false;
-        orbitAutoBtn.setAttribute('aria-pressed', 'false');
-        orbitAutoLabel.textContent = '5D Orbit: Off';
         targetAngle = -(spiralIdx / Math.max(1, orbitList.length)) * Math.PI * 2;
       }
 
@@ -1882,19 +1833,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         touchStartX = null;
         if (Math.abs(dx) > 40) swipeOrbit(dx > 0 ? -1 : 1);
       }, { passive: true });
-
-      orbitAutoBtn.addEventListener('click', () => {
-        autoOrbitEnabled = !autoOrbitEnabled;
-        orbitAutoBtn.setAttribute('aria-pressed', autoOrbitEnabled ? 'true' : 'false');
-        orbitAutoLabel.textContent = autoOrbitEnabled ? '5D Orbit: On' : '5D Orbit: Off';
-      });
-
-      if (prefersReducedMotion) {
-        orbitAutoBtn.disabled = true;
-        orbitAutoBtn.setAttribute('aria-pressed', 'false');
-        orbitAutoLabel.textContent = '5D Orbit: Off';
-        orbitAutoBtn.title = 'Auto orbit is disabled by your reduced motion setting';
-      }
 
       const animatedUnboxBoxes = Array.from(document.querySelectorAll('.unbox-cat-box'), box => ({
         cat: box.dataset.unboxCat,
@@ -2031,29 +1969,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         'M16,2 C24,4 28,12 26,21 C24,28 19,32 16,33 C13,32 8,28 6,21 C4,12 8,4 16,2 Z'
       ];
       const petalItems = [];
-      let petalsEnabled = !prefersReducedMotion;
+      const petalsEnabled = !prefersReducedMotion;
       let petalWindX = 0;
       let petalTargetWindX = 0;
       let petalMouseX = -1;
       let petalMouseY = -1;
-      const petalsToggleBtn = document.getElementById('petals-toggle-btn');
-      const petalsToggleLabel = document.getElementById('petals-toggle-label');
-
-      function setPetalsEnabled(enabled) {
-        petalsEnabled = enabled && !prefersReducedMotion;
-        petalLayer.classList.toggle('hidden', !petalsEnabled);
-        petalsToggleBtn.setAttribute('aria-pressed', String(petalsEnabled));
-        petalsToggleBtn.setAttribute('aria-label', petalsEnabled ? 'Turn ambient petals off' : 'Turn ambient petals on');
-        petalsToggleLabel.textContent = petalsEnabled ? 'Petals: On' : 'Petals: Off';
-      }
-
-      if (prefersReducedMotion) {
-        setPetalsEnabled(false);
-        petalsToggleBtn.disabled = true;
-        petalsToggleBtn.title = 'Ambient petals are disabled by your reduced motion setting';
-      } else {
-        petalsToggleBtn.addEventListener('click', () => setPetalsEnabled(!petalsEnabled));
-      }
 
       function createPetalSVG(idx) {
         const pal = petalPalettes[idx % petalPalettes.length];
@@ -2425,7 +2345,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (cart.length === 0) return;
         const sub = cart.reduce((s, c) => s + getProd(c.id).rate * c.qty, 0);
         const lines = [
-          'Assalam-o-Alaikum mywedinvites Atelier,',
+          'Assalam-o-Alaikum wedinvites,',
           ...cart.map((c, i) => `${i + 1}. ${getProd(c.id).title} — ${c.qty} × ${formatPKR(getProd(c.id).rate)} = ${formatPKR(getProd(c.id).rate * c.qty)}`),
           `Estimated Subtotal: ${formatPKR(sub)}`,
           `Client: ${document.getElementById('form-client-name').value}`,
