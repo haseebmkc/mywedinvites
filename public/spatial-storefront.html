@@ -279,6 +279,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       filter: drop-shadow(0 4px 8px rgba(110, 13, 43, 0.14));
     }
 
+    #drawer-backdrop:not(.hidden) ~ #floating-whatsapp-btn,
+    #whatsapp-modal.flex ~ #floating-whatsapp-btn {
+      display: none;
+    }
+
     @media (max-width: 640px) {
       .orbit-ring-outer,
       .orbit-ring-inner {
@@ -598,7 +603,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span id="cart-subtotal-display" class="font-mono text-headline-sm text-espresso-charcoal tabular-nums">PKR 192,500</span>
             </div>
             <button id="open-whatsapp-summary-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-3 rounded-DEFAULT bg-espresso-charcoal text-ivory-canvas font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-title-md text-champagne-gold" aria-hidden="true">chat</span>
+              <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current text-champagne-gold" aria-hidden="true" focusable="false">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
               <span>Finalize Order on WhatsApp</span>
             </button>
           </div>
@@ -803,7 +810,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <textarea id="cp-notes" rows="2" placeholder="Calligraphy script (Urdu/English), foil color, wax seal initials, or RSVP notes" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-sm focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold"></textarea>
 
               <button type="submit" class="w-full py-3 px-gutter-md rounded-DEFAULT bg-espresso-charcoal text-ivory-canvas font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change inline-flex items-center justify-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true" focusable="false">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
                 <span>Send Order &amp; Event Details</span>
               </button>
             </form>
@@ -812,6 +821,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
   </div>
+
+  <a
+    id="floating-whatsapp-btn"
+    href="https://wa.me/923204450966?text=Assalam-o-Alaikum%20MyWedInvites%2C%20I%20would%20like%20to%20know%20more%20about%20your%20wedding%20invitations%20and%20pricing."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Message MyWedInvites on WhatsApp"
+    class="fixed right-4 bottom-20 lg:right-6 lg:bottom-6 z-[60] inline-flex items-center gap-2 rounded-full bg-success px-4 py-3 font-label text-label-md text-white paper-shadow-lg transition-colors hover:bg-espresso-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold"
+  >
+    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true" focusable="false">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
 
   <script data-stitch-original-script="c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||d0d7eb52a0874e7e===../../images/wedding_card_royal_arch.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||d0d7eb52a0874e7e===../../images/wedding_card_royal_arch.jpg|||0cd4c89652c9031e===../../images/bid_box_ivory_velvet.jpg|||a93e3e89a7a234ff===../../images/bid_box_walnut_heirloom.jpg|||d74f5858acea7b7f===../../images/premium_card_gold_foil.jpg|||a4cdaa0cfd843c98===../../images/premium_card_emerald_crest.jpg|||0293e2edd377de1d===../../images/custom_card_monogram.jpg|||1e2d8687e33d2ef1===../../images/custom_card_calligraphy.jpg|||7b8d968b986ef2ba===../../images/nikah_booklet_silk.jpg|||22978c3baae816c6===../../images/nikah_booklet_pearl.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||a93e3e89a7a234ff===../../images/bid_box_walnut_heirloom.jpg|||d74f5858acea7b7f===../../images/premium_card_gold_foil.jpg|||0293e2edd377de1d===../../images/custom_card_monogram.jpg|||22978c3baae816c6===../../images/nikah_booklet_pearl.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg">
     (async function () {
@@ -842,10 +865,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }));
         }
       } catch (error) {
-        const banner = document.createElement('div');
-        banner.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-[100] rounded-md bg-light-error-container px-4 py-3 text-light-on-error-container paper-shadow-lg';
-        banner.textContent = 'Live catalog unavailable. Showing the sample collection.';
-        document.body.appendChild(banner);
+        console.error('Live catalog unavailable; showing the sample collection.', error);
       }
 
       let cart = [];
@@ -867,6 +887,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let spiralIdx = 0;
 
       const formatPKR = n => 'PKR ' + n.toLocaleString('en-PK');
+      const WHATSAPP_NUMBER = '923204450966';
+      const createWhatsAppUrl = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      function openWhatsAppMessage(message) {
+        const whatsappWindow = window.open(createWhatsAppUrl(message), '_blank');
+        if (whatsappWindow) whatsappWindow.opener = null;
+        else window.location.href = createWhatsAppUrl(message);
+      }
+      function showOrderSaveStatus(message, isError) {
+        let status = document.getElementById('whatsapp-order-status');
+        if (!status) {
+          status = document.createElement('div');
+          status.id = 'whatsapp-order-status';
+          status.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-[100] max-w-md rounded-md px-4 py-3 paper-shadow-lg';
+          document.body.appendChild(status);
+        }
+        status.classList.toggle('bg-light-error-container', isError);
+        status.classList.toggle('text-light-on-error-container', isError);
+        status.classList.toggle('bg-success', !isError);
+        status.classList.toggle('text-white', !isError);
+        status.setAttribute('role', isError ? 'alert' : 'status');
+        status.textContent = message;
+      }
       const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       })[char]);
@@ -875,6 +917,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const response = await fetch('/api/orders', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
           body: JSON.stringify({
             ...details,
             items: cart.map(item => ({ productId: item.id, quantity: item.qty }))
@@ -1509,35 +1552,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ];
         const notes = document.getElementById('cp-notes').value.trim();
         if (notes) lines.push(`Notes: ${notes}`);
-        const popup = window.open('about:blank', '_blank');
-        try {
-          const order = await submitOrderToApi({
-            customerName: document.getElementById('cp-bride-name').value,
-            phone: document.getElementById('cp-contact-phone').value,
-            city: document.getElementById('cp-delivery-city').value,
-            brideName: document.getElementById('cp-bride-name').value,
-            groomName: document.getElementById('cp-groom-name').value,
-            eventDate: catEvents[0]?.date || '',
-            eventType: catEvents[0]?.name || '',
-            venue: catEvents[0]?.venue || '',
-            notes: [
-              document.getElementById('cp-bride-parents').value && `Bride's parents: ${document.getElementById('cp-bride-parents').value}`,
-              document.getElementById('cp-groom-parents').value && `Groom's parents: ${document.getElementById('cp-groom-parents').value}`,
-              ...eventLines.slice(1),
-              notes
-            ].filter(Boolean).join('\n')
-          });
-          lines.push(`Order reference: ${order.orderNumber}`);
+        openWhatsAppMessage(lines.join('\n'));
+        submitOrderToApi({
+          customerName: document.getElementById('cp-bride-name').value,
+          phone: document.getElementById('cp-contact-phone').value,
+          city: document.getElementById('cp-delivery-city').value,
+          brideName: document.getElementById('cp-bride-name').value,
+          groomName: document.getElementById('cp-groom-name').value,
+          eventDate: catEvents[0]?.date || '',
+          eventType: catEvents[0]?.name || '',
+          venue: catEvents[0]?.venue || '',
+          notes: [
+            document.getElementById('cp-bride-parents').value && `Bride's parents: ${document.getElementById('cp-bride-parents').value}`,
+            document.getElementById('cp-groom-parents').value && `Groom's parents: ${document.getElementById('cp-groom-parents').value}`,
+            ...eventLines.slice(1),
+            notes
+          ].filter(Boolean).join('\n')
+        }).then(order => {
           cart = [];
           renderCart();
           renderSpiral();
           renderCategoryPage(currentCatPage);
-          if (popup) popup.location.href = 'https://wa.me/923204450966?text=' + encodeURIComponent(lines.join('\n'));
-          else window.location.href = 'https://wa.me/923204450966?text=' + encodeURIComponent(lines.join('\n'));
-        } catch (error) {
-          if (popup) popup.close();
-          window.alert(error.message);
-        }
+          showOrderSaveStatus(`Order ${order.orderNumber} saved. Send the prepared message in WhatsApp.`, false);
+        }).catch(error => {
+          console.error('Could not save the WhatsApp order.', error);
+          showOrderSaveStatus('WhatsApp is open, but the order could not be saved on the website. Please send the prepared message in WhatsApp.', true);
+        });
       });
 
       document.getElementById('close-category-page-btn').addEventListener('click', closeCategoryPage);
@@ -2389,31 +2429,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ...cart.map((c, i) => `${i + 1}. ${getProd(c.id).title} — ${c.qty} × ${formatPKR(getProd(c.id).rate)} = ${formatPKR(getProd(c.id).rate * c.qty)}`),
           `Estimated Subtotal: ${formatPKR(sub)}`,
           `Client: ${document.getElementById('form-client-name').value}`,
+          `Contact: ${document.getElementById('form-client-phone').value}`,
           `Date: ${document.getElementById('form-event-date').value}`,
           `Monogram: ${document.getElementById('form-monogram').value}`,
           `City: ${document.getElementById('form-city').value}`
         ];
-        const popup = window.open('about:blank', '_blank');
-        try {
-          const order = await submitOrderToApi({
-            customerName: document.getElementById('form-client-name').value,
-            phone: document.getElementById('form-client-phone').value,
-            eventDate: document.getElementById('form-event-date').value,
-            brideName: document.getElementById('form-monogram').value,
-            city: document.getElementById('form-city').value
-          });
-          lines.push(`Order reference: ${order.orderNumber}`);
+        openWhatsAppMessage(lines.join('\n'));
+        submitOrderToApi({
+          customerName: document.getElementById('form-client-name').value,
+          phone: document.getElementById('form-client-phone').value,
+          eventDate: document.getElementById('form-event-date').value,
+          brideName: document.getElementById('form-monogram').value,
+          city: document.getElementById('form-city').value
+        }).then(order => {
           cart = [];
           renderCart();
           renderSpiral();
           modal.classList.add('hidden');
           modal.classList.remove('flex');
-          if (popup) popup.location.href = 'https://wa.me/923204450966?text=' + encodeURIComponent(lines.join('\n'));
-          else window.location.href = 'https://wa.me/923204450966?text=' + encodeURIComponent(lines.join('\n'));
-        } catch (error) {
-          if (popup) popup.close();
-          window.alert(error.message);
-        }
+          showOrderSaveStatus(`Order ${order.orderNumber} saved. Send the prepared message in WhatsApp.`, false);
+        }).catch(error => {
+          console.error('Could not save the WhatsApp order.', error);
+          showOrderSaveStatus('WhatsApp is open, but the order could not be saved on the website. Please send the prepared message in WhatsApp.', true);
+        });
       });
 
       inspectProduct(PRODUCTS[0].id, false);
