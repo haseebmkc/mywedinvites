@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  products  Product[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  sku         String   @unique
+  title       String
+  description String   @default("")
+  tier        String   @default("Signature")
+  price       Int
+  moq         Int      @default(1)
+  step        Int      @default(1)
+  imageUrl    String   @default("")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  orderItems  OrderItem[]
+
+  @@index([categoryId, active])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  customerName    String
+  phone           String
+  email           String      @default("")
+  city            String      @default("")
+  eventDate       String      @default("")
+  brideName       String      @default("")
+  groomName       String      @default("")
+  eventType       String      @default("")
+  venue           String      @default("")
+  notes           String      @default("")
+  subtotal        Int
+  status          String      @default("PENDING")
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  title     String
+  sku       String
+  unitPrice Int
+  quantity  Int
+  lineTotal Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+}

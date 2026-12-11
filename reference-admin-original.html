@@ -1,0 +1,734 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mywedinvites — Atelier Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Proza+Libre:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tulip-white': '#FFFBF8',
+        'floral-pink': '#F48FB1',
+        'rose-red': '#C2184B',
+        'daffodil-yellow': '#F4C430',
+        'ivory-canvas': '#FFFBF8',
+        'espresso-charcoal': '#6E0D2B',
+        'champagne-gold': '#F4C430',
+        'success': '#2E6B4E',
+        'warning': '#9A6700',
+        'light-primary': '#C2184B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F8BBD0',
+        'light-on-primary-container': '#6E0D2B',
+        'light-secondary': '#AD1457',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD6E4',
+        'light-on-secondary-container': '#6E0D2B',
+        'light-tertiary': '#8A6D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF1B8',
+        'light-on-tertiary-container': '#4A3900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFBF8',
+        'light-on-background': '#6E0D2B',
+        'light-surface': '#FFFBF8',
+        'light-surface-dim': '#F9CAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFEBF1',
+        'light-surface-container': '#FFDCE7',
+        'light-surface-container-high': '#FFC9DA',
+        'light-surface-container-highest': '#F8BBD0',
+        'light-on-surface': '#6E0D2B',
+        'light-surface-variant': '#FFF1B8',
+        'light-on-surface-variant': '#7D3248',
+        'light-outline': '#A85C72',
+        'light-outline-variant': '#F5B5C8',
+        'light-inverse-surface': '#6E0D2B',
+        'light-inverse-on-surface': '#FFFBF8',
+        'light-inverse-primary': '#FF8797',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-flip': '650ms',
+        'lid-reveal': '520ms',
+        'drawer-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'lid-reveal': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'lid-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-shadow-sm { box-shadow: 0 2px 10px rgba(110, 13, 43, 0.06), 0 1px 3px rgba(110, 13, 43, 0.05); }
+    .paper-shadow-lg { box-shadow: 0 18px 40px rgba(110, 13, 43, 0.12), 0 6px 16px rgba(110, 13, 43, 0.07); }
+  </style>
+</head>
+<body class="bg-ivory-canvas text-espresso-charcoal font-body min-h-[1024px] overflow-x-hidden antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Admin Header -->
+  <header class="sticky top-0 z-40 bg-ivory-canvas border-b border-light-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-baseline gap-gutter-sm shrink-0">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-espresso-charcoal">mywedinvites</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Atelier Admin Console</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span id="sync-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-espresso-charcoal">
+          <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+          <span id="sync-status-text">Catalog Synced</span>
+        </span>
+        <button id="reset-defaults-btn" type="button" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-espresso-charcoal hover:border-champagne-gold transition-colors duration-state-change inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">restart_alt</span>
+          <span>Reset Defaults</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Top Summary & KPI Strip -->
+    <section aria-label="Catalog overview" class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Product Studio &amp; Media Manager</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-espresso-charcoal text-balance">
+          Upload Products, Imagery &amp; Pricing
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-2xl text-pretty">
+          Add new wedding cards, bid boxes, or Nikah booklets with custom uploaded photos and PKR pricing. Changes save directly to your studio catalog.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm shrink-0">
+        <div class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant paper-shadow-sm flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Total Products</span>
+          <span id="stat-total-products" class="font-headline text-headline-md text-espresso-charcoal tabular-nums">12</span>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant paper-shadow-sm flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Collections</span>
+          <span id="stat-total-cats" class="font-headline text-headline-md text-espresso-charcoal tabular-nums">5</span>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant paper-shadow-sm flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Starting Rate</span>
+          <span id="stat-min-rate" class="font-mono text-title-md text-light-primary tabular-nums pt-1">PKR 350</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Admin Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column: Image Uploader & Product Details Form -->
+      <section aria-label="Product upload and editor form" class="lg:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg paper-shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2 pb-gutter-sm border-b border-light-outline-variant">
+          <div class="flex flex-col">
+            <span id="form-mode-eyebrow" class="font-label text-label-md text-light-primary uppercase tracking-wider">New Product Entry</span>
+            <h2 id="form-mode-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-espresso-charcoal">Add Suite to Catalog</h2>
+          </div>
+          <button id="form-clear-btn" type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-espresso-charcoal hover:border-champagne-gold transition-colors duration-state-change">
+            New Entry
+          </button>
+        </div>
+
+        <form id="admin-product-form" class="flex flex-col gap-gutter-md">
+          <input type="hidden" id="prod-edit-id" value>
+
+          <!-- Drag & Drop / File Upload Zone -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="prod-image-file" class="font-label text-label-md text-espresso-charcoal">Product Image Upload *</label>
+            <div id="image-dropzone" class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col items-center gap-gutter-sm text-center cursor-pointer hover:border-champagne-gold transition-colors duration-state-change">
+              <div class="w-full h-44 rounded-DEFAULT overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant relative">
+                <img id="prod-image-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw" alt="Uploaded product preview" class="w-full h-full object-cover">
+                <span id="prod-image-badge" class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-label-sm text-espresso-charcoal">Studio Default</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+                <label for="prod-image-file" class="cursor-pointer px-gutter-md py-2 rounded-full bg-espresso-charcoal text-ivory-canvas font-label text-label-md hover:bg-light-primary transition-colors duration-state-change inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+                  <span>Choose Image File</span>
+                </label>
+                <span id="prod-image-meta" class="font-body text-body-sm text-light-on-surface-variant">JPG, PNG, or WebP · Drag &amp; drop here</span>
+              </div>
+              <input id="prod-image-file" type="file" accept="image/*" class="sr-only">
+            </div>
+
+            <!-- Quick Studio Asset Picker -->
+            <div class="flex flex-col gap-1 pt-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Or pick an existing atelier studio photo:</span>
+              <div id="studio-preset-strip" class="grid grid-cols-5 gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Title & SKU -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <div class="sm:col-span-2 flex flex-col gap-1">
+              <label for="prod-title" class="font-label text-label-md text-espresso-charcoal">Product Name *</label>
+              <input id="prod-title" type="text" required placeholder="e.g. Gulab Classic Floral Card" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="prod-sku" class="font-label text-label-md text-espresso-charcoal">SKU Code <span class="font-body text-body-sm text-light-on-surface-variant">(auto)</span></label>
+              <input id="prod-sku" type="text" placeholder="Auto-generated" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-mono text-body-md focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            </div>
+          </div>
+
+          <!-- Category & Price Tier -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="prod-cat" class="font-label text-label-md text-espresso-charcoal">Category *</label>
+              <select id="prod-cat" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="prod-tier" class="font-label text-label-md text-espresso-charcoal">Card Tier</label>
+              <select id="prod-tier" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+                <option value="Cheap Rate">Cheap Rate</option>
+                <option value="Signature">Signature</option>
+                <option value="Premium">Premium</option>
+                <option value="Custom">Custom</option>
+                <option value>None (Standard)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PKR Rate, MOQ & Step -->
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="prod-rate" class="font-label text-label-md text-espresso-charcoal">Rate (PKR) *</label>
+              <input id="prod-rate" type="number" min="50" step="10" required placeholder="450" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-mono text-body-md tabular-nums focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="prod-moq" class="font-label text-label-md text-espresso-charcoal">Min Qty <span class="font-body text-body-sm text-light-on-surface-variant">(opt.)</span></label>
+              <input id="prod-moq" type="number" min="1" step="1" placeholder="1" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-mono text-body-md tabular-nums focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="prod-step" class="font-label text-label-md text-espresso-charcoal">Qty Step <span class="font-body text-body-sm text-light-on-surface-variant">(opt.)</span></label>
+              <input id="prod-step" type="number" min="1" step="1" placeholder="1" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-mono text-body-md tabular-nums focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="flex flex-col gap-1">
+            <label for="prod-desc" class="font-label text-label-md text-espresso-charcoal">Paper Stock &amp; Craft Description *</label>
+            <textarea id="prod-desc" rows="3" required placeholder="Describe paper GSM, foil stamping, vellum inserts, wax seal, or box lining..." class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold"></textarea>
+          </div>
+
+          <button id="prod-submit-btn" type="submit" class="w-full py-3 px-gutter-md rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-espresso-charcoal transition-colors duration-state-change inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span id="prod-submit-label">Publish Product to Catalog</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Column: Manage Categories + Live Catalog Inventory -->
+      <section aria-label="Catalog categories and inventory list" class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <!-- Manage Categories Card -->
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md paper-shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-primary uppercase tracking-wider">Collection Structure</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-espresso-charcoal">Manage Categories</h2>
+            </div>
+            <form id="admin-category-form" class="flex items-center gap-gutter-xs w-full sm:w-auto">
+              <input id="new-cat-name" type="text" required placeholder="New category name..." aria-label="New category name" class="flex-1 sm:w-48 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 text-body-sm focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+              <button type="submit" class="px-3 py-1.5 rounded-DEFAULT bg-espresso-charcoal text-ivory-canvas font-label text-label-md hover:bg-light-primary transition-colors duration-state-change inline-flex items-center gap-1 shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span>Add Category</span>
+              </button>
+            </form>
+          </div>
+          <div id="manage-categories-list" class="flex flex-wrap items-center gap-gutter-xs pt-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md paper-shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-espresso-charcoal">
+              Catalog Inventory (<span id="inventory-count" class="tabular-nums">12</span>)
+            </h2>
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="inventory-search" type="search" placeholder="Search title or SKU..." aria-label="Search catalog products" class="w-full rounded-full bg-light-surface-container-low border border-light-outline-variant pl-9 pr-3 py-1.5 text-body-sm focus:border-champagne-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div id="admin-cat-tabs" class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Filter inventory by category">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script data-stitch-original-script="c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||a93e3e89a7a234ff===../../images/bid_box_walnut_heirloom.jpg|||b9104ffb41412b04===../../images/premium_card_gold_foil.jpg|||0293e2edd377de1d===../../images/custom_card_monogram.jpg|||22978c3baae816c6===../../images/nikah_booklet_pearl.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||d0d7eb52a0874e7e===../../images/wedding_card_royal_arch.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||d0d7eb52a0874e7e===../../images/wedding_card_royal_arch.jpg|||5042422d0ba60c19===../../images/bid_box_ivory_velvet.jpg|||a93e3e89a7a234ff===../../images/bid_box_walnut_heirloom.jpg|||b9104ffb41412b04===../../images/premium_card_gold_foil.jpg|||a4cdaa0cfd843c98===../../images/premium_card_emerald_crest.jpg|||0293e2edd377de1d===../../images/custom_card_monogram.jpg|||1e2d8687e33d2ef1===../../images/custom_card_calligraphy.jpg|||7b8d968b986ef2ba===../../images/nikah_booklet_silk.jpg|||22978c3baae816c6===../../images/nikah_booklet_pearl.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||d0d7eb52a0874e7e===../../images/wedding_card_royal_arch.jpg|||5042422d0ba60c19===../../images/bid_box_ivory_velvet.jpg|||b9104ffb41412b04===../../images/premium_card_gold_foil.jpg|||22978c3baae816c6===../../images/nikah_booklet_pearl.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg|||c0cd5e7dbfb95c3c===../../images/wedding_card_shahi.jpg">
+    (function () {
+      const STORAGE_KEY = 'mywedinvites_products_v1';
+      const CAT_STORAGE_KEY = 'mywedinvites_categories_v1';
+      const DEFAULT_CATEGORIES = [
+        { name: 'Wedding Cards', sub: 'Envelope & sheet glide', desc: '600gsm cotton & Mughal arch-cut wedding invitations.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw' },
+        { name: 'Bid Boxes', sub: 'Lid lift & velvet tray', desc: 'Velvet-lined keepsake boxes & walnut heirloom cases.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4u1LVaHRdopAD_JCQTWapSzaq52-wMUpMABhV3dmSNEWxcMOv0TWN8wsSrnUImrUvygIR2Pv-nZ5HwRtXbG18bj8R4f2zhIgK3CWQVKrPvTX0UCKlDYgTK4unKMw6ZH_f-8588s1L6qkxYi8FWfKa2d0vC8j57_DT34ewROIw064azrEx5V6ZjOfZdd_rn1WAZTwBi_UWGp2YHmZZigZF6ZYM3wqYRUX3iVFvw4y6y_3Py3daojvE-ZBclhFsZ4lIdQ' },
+        { name: 'Premium Cards', sub: 'Gold foil sheen sweep', desc: 'Frosted acrylic & pocket-fold 24k hot-stamped editions.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCqp_Vkznzun_kLprhDmU17rnKivhhuFp4jjY9rb5Ua_WD3PUxOKpc55qXlH5i9kqKSxUz-xZKu4EDZiexZjdbePK6TjmzYENg_w0XbGmQe73QVQGyrUXmAcOlrKVqCl8dAKe7Fy05kB3y17qa79k0QIvlIyyBsz7nxFhVU01PvIyMZ1C2MB-gEGrjuoGx9pkgBLaDAYQA5g_UVn_jObAElgWnPLAH05ehkIZT11E8-e2lBBfoCi_3q1jJw5yzwGUHN' },
+        { name: 'Custom Cards', sub: 'Monogram outline trace', desc: 'Bespoke couple crests & hand-calligraphed vellum.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBINzFlVAanlPRh2VGKV-NEoPHEq2M81jXuxr9Z2bwd-etcVH7CSatciUfNKKomTQ8OSjPbQKjVWZ0yt5e_CL22JOwRbLEB-BCzuRZJhDT9gqCIX5V2aaSfDjmgJcoHrFQPrzz7O8Pn12i9nKaf99p2Niv430h1P7CH-OdfJVPQEQAq_NR7y5K6kEVRHqbRE0VMFF-FFqX_cIEEiOAkLncIKyIPnONaYJEQ6cX9Skq9IwNx0ViOHmM-D4sXti3y3Q' },
+        { name: 'Nikah Booklet Set', sub: 'Silk ribbon unspool', desc: 'Raw-silk & pearl Nikah Nama booklets with gilded pens.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCEDbM24g4KKFCLwXnx1f7BzrC2pgJzdrlgCepTiAAOwA9yNQePwn3OPJUctbq6JlPVdft_QC33Sq3mjymcJUEjrql_y2x5xgfpvwc2E2fWvO1mk9gJ3FgS13WFvcY2sz9SPio5Vd9HccIQuWF-qGqUMelZXUdn1W0nJNQ-0mQbkIWBD_L4Tz2sGR6BKAMZEMir33gP4O-UXu7daVCmHF7YugItQ0OOx6WA1mADn-rk3QgQHDlRpbwCSwwK1WNb' }
+      ];
+      const DEFAULT_PRODUCTS = [
+        { id: 'wc-gulab', sku: 'MWI-WC-03', cat: 'Wedding Cards', tier: 'Cheap Rate', title: 'Gulab Classic Floral Card', rate: 350, moq: 100, step: 25, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw', desc: 'Crisp 350gsm tulip-ivory single-sheet wedding card with floral rose border and matching envelope.' },
+        { id: 'wc-sada', sku: 'MWI-WC-04', cat: 'Wedding Cards', tier: 'Cheap Rate', title: 'Sada Pearl Minimal Card', rate: 480, moq: 100, step: 25, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBhD41P3dvRTXJacccbp8AQZiF49KBmS0YKRNtRLpuxj5-dH_zvwihCtrWnCAAVbsPaHLVOB_DlGMF3hfkoA6DyvOe0fobOcH2wZfmwOsL5IjDjo0gPjVhGF3uYyIAedWifBsXOfoTOXM5bFQFxr5pkbi7vRZEGkoVKsLCCK7ZSvHcdsids_Xxs_sJYrI-jw5rGi5QDHyIVO-5u8En762Hspvmm1mawi4syV3uItLWTaIIWzCmONJM4WvCBXaOoZtMSYg', desc: 'Budget-friendly 400gsm pearl-finish invitation card with clean gold-ink typography and lined envelope.' },
+        { id: 'wc-shahi', sku: 'MWI-WC-01', cat: 'Wedding Cards', tier: 'Signature', title: 'Shahi Deckled Cotton Suite', rate: 1450, moq: 50, step: 10, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw', desc: 'Hand-torn 600gsm cotton invitation with three layered vellum inserts and brass wax seal.' },
+        { id: 'wc-mehrab', sku: 'MWI-WC-02', cat: 'Wedding Cards', tier: 'Signature', title: 'Mehrab Arch Laser-Cut Suite', rate: 1850, moq: 50, step: 10, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBhD41P3dvRTXJacccbp8AQZiF49KBmS0YKRNtRLpuxj5-dH_zvwihCtrWnCAAVbsPaHLVOB_DlGMF3hfkoA6DyvOe0fobOcH2wZfmwOsL5IjDjo0gPjVhGF3uYyIAedWifBsXOfoTOXM5bFQFxr5pkbi7vRZEGkoVKsLCCK7ZSvHcdsids_Xxs_sJYrI-jw5rGi5QDHyIVO-5u8En762Hspvmm1mawi4syV3uItLWTaIIWzCmONJM4WvCBXaOoZtMSYg', desc: 'Mughal-inspired arched silhouette framed in champagne gold foil with sage silk ribbon.' },
+        { id: 'bb-velvet', sku: 'MWI-BB-01', cat: 'Bid Boxes', tier: '', title: 'Ivory Velvet & Brass Box', rate: 4800, moq: 25, step: 5, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDB7Ppy0RtkYFUOUtywAtwbmprq7VBpieRMmsbZqYUTIzksQTtU0x1lhdsU8-VUWerKGF9yCsg1fgYTjzg03YjetJe98kPptUQ_Tjw69JN0q5g2tpMTUYyNrsMZaO39fF5w1p96QNRjyFR5WBEHrDdHXeYPoTtQSfF3iKdNNDyLAUlpIIcaOxzXWf2FbO3CKD2zVuHtX3QFAWwShnQlqjOZGzEvS1GsE8M4wqOC74Stcqj_oGr213vXagxZbnaxRQ', desc: 'Velvet-lined rigid bid box with custom brass clasp for mithai and invitation scroll.' },
+        { id: 'bb-walnut', sku: 'MWI-BB-02', cat: 'Bid Boxes', tier: '', title: 'Heritage Walnut Bid Box', rate: 6200, moq: 20, step: 5, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4u1LVaHRdopAD_JCQTWapSzaq52-wMUpMABhV3dmSNEWxcMOv0TWN8wsSrnUImrUvygIR2Pv-nZ5HwRtXbG18bj8R4f2zhIgK3CWQVKrPvTX0UCKlDYgTK4unKMw6ZH_f-8588s1L6qkxYi8FWfKa2d0vC8j57_DT34ewROIw064azrEx5V6ZjOfZdd_rn1WAZTwBi_UWGp2YHmZZigZF6ZYM3wqYRUX3iVFvw4y6y_3Py3daojvE-ZBclhFsZ4lIdQ', desc: 'Architectural walnut keepsake box featuring a crystal-clear beveled lid.' },
+        { id: 'pc-acrylic', sku: 'MWI-PC-01', cat: 'Premium Cards', tier: 'Premium', title: 'Imperial Hot-Foil Acrylic', rate: 2400, moq: 50, step: 10, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCqp_Vkznzun_kLprhDmU17rnKivhhuFp4jjY9rb5Ua_WD3PUxOKpc55qXlH5i9kqKSxUz-xZKu4EDZiexZjdbePK6TjmzYENg_w0XbGmQe73QVQGyrUXmAcOlrKVqCl8dAKe7Fy05kB3y17qa79k0QIvlIyyBsz7nxFhVU01PvIyMZ1C2MB-gEGrjuoGx9pkgBLaDAYQA5g_UVn_jObAElgWnPLAH05ehkIZT11E8-e2lBBfoCi_3q1jJw5yzwGUHN', desc: 'Frosted 3mm acrylic plate paired with cotton backing and hot-stamped gold borders.' },
+        { id: 'pc-zamarud', sku: 'MWI-PC-02', cat: 'Premium Cards', tier: 'Premium', title: 'Zamarud Silk-Foil Pocket', rate: 2150, moq: 50, step: 10, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCHmtt20RP_G-Ekh2QQeisry10WSAJNRGMaRYlhIJTjuZ0tWTJCnuESmrASYvW45Cvh9ZcVQkqpnlCGOa6LVkZh4xkeqOM0E51d8zkdHT_Bf7mJrdqelZpDFrwkSXJWtn9y2Bn8I98kdRYUMhk16f4QNTMN_fvXdUsTSptNGA2rzDImHm01WL_4HKf8f-_gdhp3xz-GqMzaKCm9D6eXDTDMd7kQyCozioVjQwB4KcRRF4-pDfpA1ca65W1_2FnRfOqySVUi8w', desc: 'Deep espresso pocket-fold jacket housing tiered ivory cards and botanical crest.' },
+        { id: 'cc-monogram', sku: 'MWI-CC-01', cat: 'Custom Cards', tier: 'Custom', title: 'Bespoke Crest Letterpress', rate: 2950, moq: 40, step: 10, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBINzFlVAanlPRh2VGKV-NEoPHEq2M81jXuxr9Z2bwd-etcVH7CSatciUfNKKomTQ8OSjPbQKjVWZ0yt5e_CL22JOwRbLEB-BCzuRZJhDT9gqCIX5V2aaSfDjmgJcoHrFQPrzz7O8Pn12i9nKaf99p2Niv430h1P7CH-OdfJVPQEQAq_NR7y5K6kEVRHqbRE0VMFF-FFqX_cIEEiOAkLncIKyIPnONaYJEQ6cX9Skq9IwNx0ViOHmM-D4sXti3y3Q', desc: 'Custom-illustrated couple crest die with deep letterpress impression.' },
+        { id: 'cc-vellum', sku: 'MWI-CC-02', cat: 'Custom Cards', tier: 'Custom', title: 'Calligraphed Vellum Wrap', rate: 2600, moq: 40, step: 10, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB7cjbAy0-QLDhyAk1yrGYFIjWVC1NsTL-IEEHN64zDKjsu1Cj3wgj5sd79hMidHHKghUq15bh4sSpiLTDmSlovmEKQn0Lte7rI8cTAFKA1HNhehAXSuvqjeO2QaSEZIgHY35oQ9WANT4z_e4EuCtBYiZOIVBXq8PM_WG5vzZkzeTYN6ZlP5MOcUCC9p5rWuqmIgmR4b7bcu0FsvjAA0i3xHI_moECHtIC7aFYeRs3LozqdvbVL8-l2FYY0qu4r_pcCdw', desc: 'Bespoke Urdu or English calligraphy on translucent vellum.' },
+        { id: 'nb-noor', sku: 'MWI-NB-01', cat: 'Nikah Booklet Set', tier: '', title: 'Noor Silk Nikah Booklet', rate: 8500, moq: 1, step: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIuzX0PIIGSOaa5vsAo-ylYgZeAIV5EffR6kxOd5aCeEgDlec_ovWFd2DQrOPvRY4SXvGdU5E1c6bBXIEPvlZjh3E3oar7DnXKzcl7UFWjRoIVi4vig1ePhiY7joh9LfJOoz5R9hBYw81UwkhuXHTaiwQzKXQfgg2ne8wguAPwLHeQID6oUd_zmUTdidV_XK5is_eYHg7Nu7U56MxdCkd2A36YEnU8Ml9L1K_a3p08sUSMoWsXegC9wMbagWE', desc: 'Hand-bound ivory raw silk Nikah Nama booklet with gilded feather pen.' },
+        { id: 'nb-sadaf', sku: 'MWI-NB-02', cat: 'Nikah Booklet Set', tier: '', title: 'Sadaf Pearl Nikah Set', rate: 11500, moq: 1, step: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCEDbM24g4KKFCLwXnx1f7BzrC2pgJzdrlgCepTiAAOwA9yNQePwn3OPJUctbq6JlPVdft_QC33Sq3mjymcJUEjrql_y2x5xgfpvwc2E2fWvO1mk9gJ3FgS13WFvcY2sz9SPio5Vd9HccIQuWF-qGqUMelZXUdn1W0nJNQ-0mQbkIWBD_L4Tz2sGR6BKAMZEMir33gP4O-UXu7daVCmHF7YugItQ0OOx6WA1mADn-rk3QgQHDlRpbwCSwwK1WNb', desc: 'Mother-of-pearl hardcover Nikah booklet in a velvet keepsake case.' }
+      ];
+
+      const STUDIO_PRESETS = [
+        { label: 'Shahi Card', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw' },
+        { label: 'Royal Arch', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBhD41P3dvRTXJacccbp8AQZiF49KBmS0YKRNtRLpuxj5-dH_zvwihCtrWnCAAVbsPaHLVOB_DlGMF3hfkoA6DyvOe0fobOcH2wZfmwOsL5IjDjo0gPjVhGF3uYyIAedWifBsXOfoTOXM5bFQFxr5pkbi7vRZEGkoVKsLCCK7ZSvHcdsids_Xxs_sJYrI-jw5rGi5QDHyIVO-5u8En762Hspvmm1mawi4syV3uItLWTaIIWzCmONJM4WvCBXaOoZtMSYg' },
+        { label: 'Ivory Box', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDB7Ppy0RtkYFUOUtywAtwbmprq7VBpieRMmsbZqYUTIzksQTtU0x1lhdsU8-VUWerKGF9yCsg1fgYTjzg03YjetJe98kPptUQ_Tjw69JN0q5g2tpMTUYyNrsMZaO39fF5w1p96QNRjyFR5WBEHrDdHXeYPoTtQSfF3iKdNNDyLAUlpIIcaOxzXWf2FbO3CKD2zVuHtX3QFAWwShnQlqjOZGzEvS1GsE8M4wqOC74Stcqj_oGr213vXagxZbnaxRQ' },
+        { label: 'Gold Foil', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCqp_Vkznzun_kLprhDmU17rnKivhhuFp4jjY9rb5Ua_WD3PUxOKpc55qXlH5i9kqKSxUz-xZKu4EDZiexZjdbePK6TjmzYENg_w0XbGmQe73QVQGyrUXmAcOlrKVqCl8dAKe7Fy05kB3y17qa79k0QIvlIyyBsz7nxFhVU01PvIyMZ1C2MB-gEGrjuoGx9pkgBLaDAYQA5g_UVn_jObAElgWnPLAH05ehkIZT11E8-e2lBBfoCi_3q1jJw5yzwGUHN' },
+        { label: 'Nikah Pearl', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCEDbM24g4KKFCLwXnx1f7BzrC2pgJzdrlgCepTiAAOwA9yNQePwn3OPJUctbq6JlPVdft_QC33Sq3mjymcJUEjrql_y2x5xgfpvwc2E2fWvO1mk9gJ3FgS13WFvcY2sz9SPio5Vd9HccIQuWF-qGqUMelZXUdn1W0nJNQ-0mQbkIWBD_L4Tz2sGR6BKAMZEMir33gP4O-UXu7daVCmHF7YugItQ0OOx6WA1mADn-rk3QgQHDlRpbwCSwwK1WNb' }
+      ];
+
+      function loadCategories() {
+        try {
+          const raw = window.localStorage.getItem(CAT_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return DEFAULT_CATEGORIES.map(c => ({ ...c }));
+      }
+
+      function saveCategories(list) {
+        try {
+          window.localStorage.setItem(CAT_STORAGE_KEY, JSON.stringify(list));
+          const pill = document.getElementById('sync-status-text');
+          if (pill) pill.textContent = 'Saved & Synced';
+        } catch (e) {}
+      }
+
+      function loadProducts() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return DEFAULT_PRODUCTS.map(p => ({ ...p }));
+      }
+
+      function saveProducts(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          const pill = document.getElementById('sync-status-text');
+          if (pill) pill.textContent = 'Saved & Synced';
+        } catch (e) {}
+      }
+
+      let categories = loadCategories();
+      let products = loadProducts();
+      let activeCat = 'All';
+      let searchQuery = '';
+      let currentImageSrc = 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw';
+
+      const formatPKR = n => 'PKR ' + Number(n || 0).toLocaleString('en-PK');
+
+      function renderCategories() {
+        document.getElementById('stat-total-cats').textContent = categories.length;
+
+        const selectEl = document.getElementById('prod-cat');
+        const prevVal = selectEl.value;
+        selectEl.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        if (categories.some(c => c.name === prevVal)) selectEl.value = prevVal;
+
+        const chipList = document.getElementById('manage-categories-list');
+        chipList.innerHTML = categories.map(c => {
+          const count = products.filter(p => p.cat === c.name).length;
+          return `
+            <span class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-espresso-charcoal">
+              <span>${c.name}</span>
+              <span class="font-mono text-label-sm text-light-primary tabular-nums">(${count})</span>
+              ${categories.length > 1 ? `
+                <button type="button" data-del-cat="${c.name}" aria-label="Remove category ${c.name}" class="w-5 h-5 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                </button>
+              ` : ''}
+            </span>
+          `;
+        }).join('');
+
+        chipList.querySelectorAll('[data-del-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (categories.length <= 1) return;
+            const targetName = btn.dataset.delCat;
+            categories = categories.filter(c => c.name !== targetName);
+            if (activeCat === targetName) activeCat = 'All';
+            saveCategories(categories);
+            renderCategories();
+            renderInventory();
+          });
+        });
+
+        const tabsEl = document.getElementById('admin-cat-tabs');
+        const allTabs = ['All', ...categories.map(c => c.name)];
+        tabsEl.innerHTML = allTabs.map(name => {
+          const act = activeCat === name;
+          const cls = act
+            ? 'admin-cat-tab px-3 py-1.5 rounded-full bg-espresso-charcoal text-ivory-canvas font-label text-label-md'
+            : 'admin-cat-tab px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-espresso-charcoal font-label text-label-md hover:border-champagne-gold';
+          return `<button type="button" role="tab" aria-selected="${act ? 'true' : 'false'}" data-admin-cat="${name}" class="${cls}">${name}</button>`;
+        }).join('');
+
+        tabsEl.querySelectorAll('.admin-cat-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            activeCat = tab.dataset.adminCat;
+            renderCategories();
+            renderInventory();
+          });
+        });
+      }
+
+      document.getElementById('admin-category-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('new-cat-name');
+        const name = inp.value.trim();
+        if (!name) return;
+        if (!categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+          categories.push({
+            name,
+            sub: 'Curated atelier edition',
+            desc: 'Bespoke stationery & keepsakes curated for ' + name + '.',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw'
+          });
+          saveCategories(categories);
+          renderCategories();
+        }
+        inp.value = '';
+      });
+
+      // Render studio preset strip
+      const presetStrip = document.getElementById('studio-preset-strip');
+      presetStrip.innerHTML = STUDIO_PRESETS.map(pr => `
+        <button type="button" data-preset-img="${pr.img}" title="${pr.label}" class="h-12 rounded-sm overflow-hidden border border-light-outline-variant hover:border-champagne-gold transition-colors duration-state-change">
+          <img src="${pr.img}" alt="${pr.label}" class="w-full h-full object-cover">
+        </button>
+      `).join('');
+      presetStrip.querySelectorAll('[data-preset-img]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentImageSrc = btn.dataset.presetImg;
+          document.getElementById('prod-image-preview').src = currentImageSrc;
+          document.getElementById('prod-image-badge').textContent = 'Studio Photo';
+          document.getElementById('prod-image-meta').textContent = 'Selected studio asset';
+        });
+      });
+
+      // File upload + drag & drop
+      const fileInput = document.getElementById('prod-image-file');
+      const dropzone = document.getElementById('image-dropzone');
+
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          currentImageSrc = ev.target.result;
+          document.getElementById('prod-image-preview').src = currentImageSrc;
+          document.getElementById('prod-image-badge').textContent = 'Uploaded';
+          document.getElementById('prod-image-meta').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+        };
+        reader.readAsDataURL(file);
+      }
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-champagne-gold');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-champagne-gold');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-champagne-gold');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+      });
+
+      function generateSKU(cat) {
+        const words = String(cat || 'Item').trim().split(/\s+/).filter(Boolean);
+        const prefix = words.length >= 2
+          ? (words[0][0] + words[1][0]).toUpperCase()
+          : words[0].slice(0, 2).toUpperCase();
+        const used = new Set(products.map(p => String(p.sku || '').toUpperCase()));
+        let n = 1;
+        let candidate = '';
+        do {
+          candidate = 'MWI-' + prefix + '-' + String(n).padStart(2, '0');
+          n++;
+        } while (used.has(candidate));
+        return candidate;
+      }
+
+      let skuManuallyEdited = false;
+      document.getElementById('prod-sku').addEventListener('input', (e) => {
+        skuManuallyEdited = e.target.value.trim().length > 0;
+      });
+      document.getElementById('prod-cat').addEventListener('change', (e) => {
+        const editId = document.getElementById('prod-edit-id').value.trim();
+        if (!editId && !skuManuallyEdited) {
+          document.getElementById('prod-sku').value = generateSKU(e.target.value);
+        }
+      });
+
+      function resetForm() {
+        document.getElementById('prod-edit-id').value = '';
+        document.getElementById('form-mode-eyebrow').textContent = 'New Product Entry';
+        document.getElementById('form-mode-title').textContent = 'Add Suite to Catalog';
+        document.getElementById('prod-submit-label').textContent = 'Publish Product to Catalog';
+        document.getElementById('admin-product-form').reset();
+        skuManuallyEdited = false;
+        const catVal = document.getElementById('prod-cat').value || (categories[0] && categories[0].name) || 'Wedding Cards';
+        document.getElementById('prod-sku').value = generateSKU(catVal);
+        currentImageSrc = 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw';
+        document.getElementById('prod-image-preview').src = currentImageSrc;
+        document.getElementById('prod-image-badge').textContent = 'Studio Default';
+        document.getElementById('prod-image-meta').textContent = 'JPG, PNG, or WebP · Drag & drop here';
+      }
+
+      document.getElementById('form-clear-btn').addEventListener('click', resetForm);
+
+      document.getElementById('admin-product-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('prod-edit-id').value.trim();
+        const title = document.getElementById('prod-title').value.trim();
+        const cat = document.getElementById('prod-cat').value;
+        const sku = document.getElementById('prod-sku').value.trim() || generateSKU(cat);
+        const tier = document.getElementById('prod-tier').value;
+        const rate = Number(document.getElementById('prod-rate').value) || 500;
+        const moqRaw = document.getElementById('prod-moq').value.trim();
+        const stepRaw = document.getElementById('prod-step').value.trim();
+        const moq = moqRaw ? Math.max(1, Number(moqRaw)) : 1;
+        const step = stepRaw ? Math.max(1, Number(stepRaw)) : 1;
+        const desc = document.getElementById('prod-desc').value.trim();
+
+        if (editId) {
+          const idx = products.findIndex(p => p.id === editId);
+          if (idx >= 0) {
+            products[idx] = { ...products[idx], title, sku, cat, tier, rate, moq, step, desc, img: currentImageSrc };
+          }
+        } else {
+          const newId = 'custom-' + Date.now();
+          products.unshift({ id: newId, sku, cat, tier, title, rate, moq, step, desc, img: currentImageSrc });
+        }
+
+        saveProducts(products);
+        renderCategories();
+        renderInventory();
+        resetForm();
+      });
+
+      function renderInventory() {
+        const filtered = products.filter(p => {
+          const catMatch = activeCat === 'All' || p.cat === activeCat;
+          const q = searchQuery.toLowerCase();
+          const qMatch = !q || p.title.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+          return catMatch && qMatch;
+        });
+
+        document.getElementById('stat-total-products').textContent = products.length;
+        const minRate = products.reduce((m, p) => Math.min(m, p.rate), products[0]?.rate || 0);
+        document.getElementById('stat-min-rate').textContent = formatPKR(minRate);
+        document.getElementById('inventory-count').textContent = filtered.length;
+
+        const grid = document.getElementById('inventory-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="sm:col-span-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">inventory_2</span>
+              <p class="font-body text-body-md text-light-on-surface-variant">No matching products in this filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(p => `
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md paper-shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-full h-40 rounded-DEFAULT overflow-hidden bg-light-surface-container-low relative">
+                <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-label-sm text-espresso-charcoal">${p.sku}</span>
+                ${p.tier ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-champagne-gold text-espresso-charcoal font-label text-label-sm">${p.tier}</span>` : ''}
+              </div>
+              <div class="flex items-start justify-between gap-2 pt-1">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-primary truncate">${p.cat}</span>
+                  <h3 class="font-headline text-title-lg text-espresso-charcoal truncate">${p.title}</h3>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">${formatPKR(p.rate)}</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2">${p.desc}</p>
+              <span class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">MOQ: ${p.moq} · Step: ${p.step}</span>
+            </div>
+
+            <div class="pt-gutter-xs border-t border-light-outline-variant flex items-center gap-gutter-xs">
+              <button type="button" data-edit-prod="${p.id}" class="flex-1 py-2 px-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-espresso-charcoal hover:border-champagne-gold transition-colors duration-state-change inline-flex items-center justify-center gap-1">
+                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">edit</span>
+                <span>Edit</span>
+              </button>
+              <button type="button" data-del-prod="${p.id}" aria-label="Delete ${p.title}" class="py-2 px-3 rounded-DEFAULT border border-light-outline-variant font-label text-label-md text-light-error hover:bg-light-error-container transition-colors duration-state-change inline-flex items-center justify-center gap-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                <span>Delete</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-edit-prod]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = products.find(item => item.id === btn.dataset.editProd);
+            if (!p) return;
+            document.getElementById('prod-edit-id').value = p.id;
+            document.getElementById('prod-title').value = p.title;
+            document.getElementById('prod-sku').value = p.sku;
+            document.getElementById('prod-cat').value = p.cat;
+            document.getElementById('prod-tier').value = p.tier || '';
+            document.getElementById('prod-rate').value = p.rate;
+            document.getElementById('prod-moq').value = p.moq;
+            document.getElementById('prod-step').value = p.step;
+            document.getElementById('prod-desc').value = p.desc;
+            currentImageSrc = p.img;
+            document.getElementById('prod-image-preview').src = currentImageSrc;
+            document.getElementById('prod-image-badge').textContent = 'Editing';
+            document.getElementById('prod-image-meta').textContent = 'Upload a new photo or keep existing';
+            document.getElementById('form-mode-eyebrow').textContent = 'Editing ' + p.sku;
+            document.getElementById('form-mode-title').textContent = p.title;
+            document.getElementById('prod-submit-label').textContent = 'Save Product Changes';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        grid.querySelectorAll('[data-del-prod]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            products = products.filter(item => item.id !== btn.dataset.delProd);
+            saveProducts(products);
+            renderInventory();
+          });
+        });
+      }
+
+      document.getElementById('inventory-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderInventory();
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+        categories = DEFAULT_CATEGORIES.map(c => ({ ...c }));
+        products = DEFAULT_PRODUCTS.map(p => ({ ...p }));
+        activeCat = 'All';
+        saveCategories(categories);
+        saveProducts(products);
+        renderCategories();
+        renderInventory();
+        resetForm();
+      });
+
+      renderCategories();
+      renderInventory();
+      resetForm();
+    })();
+  </script>
+
+
+</body></html>

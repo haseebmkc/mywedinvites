@@ -1,0 +1,142 @@
+[
+  {
+    "id": "wc-gulab",
+    "sku": "MWI-WC-03",
+    "cat": "Wedding Cards",
+    "tier": "Cheap Rate",
+    "title": "Gulab Classic Floral Card",
+    "desc": "Crisp 350gsm tulip-ivory single-sheet wedding card with floral rose border and matching envelope.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw",
+    "rate": 350,
+    "moq": 100,
+    "step": 25
+  },
+  {
+    "id": "wc-sada",
+    "sku": "MWI-WC-04",
+    "cat": "Wedding Cards",
+    "tier": "Cheap Rate",
+    "title": "Sada Pearl Minimal Card",
+    "desc": "Budget-friendly 400gsm pearl-finish invitation card with clean gold-ink typography and lined envelope.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrBhD41P3dvRTXJacccbp8AQZiF49KBmS0YKRNtRLpuxj5-dH_zvwihCtrWnCAAVbsPaHLVOB_DlGMF3hfkoA6DyvOe0fobOcH2wZfmwOsL5IjDjo0gPjVhGF3uYyIAedWifBsXOfoTOXM5bFQFxr5pkbi7vRZEGkoVKsLCCK7ZSvHcdsids_Xxs_sJYrI-jw5rGi5QDHyIVO-5u8En762Hspvmm1mawi4syV3uItLWTaIIWzCmONJM4WvCBXaOoZtMSYg",
+    "rate": 480,
+    "moq": 100,
+    "step": 25
+  },
+  {
+    "id": "wc-shahi",
+    "sku": "MWI-WC-01",
+    "cat": "Wedding Cards",
+    "tier": "Signature",
+    "title": "Shahi Deckled Cotton Suite",
+    "desc": "Hand-torn 600gsm cotton invitation with three layered vellum inserts and brass wax seal.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw",
+    "rate": 1450,
+    "moq": 50,
+    "step": 10
+  },
+  {
+    "id": "wc-mehrab",
+    "sku": "MWI-WC-02",
+    "cat": "Wedding Cards",
+    "tier": "Signature",
+    "title": "Mehrab Arch Laser-Cut Suite",
+    "desc": "Mughal-inspired arched silhouette framed in champagne gold foil with sage silk ribbon.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrBhD41P3dvRTXJacccbp8AQZiF49KBmS0YKRNtRLpuxj5-dH_zvwihCtrWnCAAVbsPaHLVOB_DlGMF3hfkoA6DyvOe0fobOcH2wZfmwOsL5IjDjo0gPjVhGF3uYyIAedWifBsXOfoTOXM5bFQFxr5pkbi7vRZEGkoVKsLCCK7ZSvHcdsids_Xxs_sJYrI-jw5rGi5QDHyIVO-5u8En762Hspvmm1mawi4syV3uItLWTaIIWzCmONJM4WvCBXaOoZtMSYg",
+    "rate": 1850,
+    "moq": 50,
+    "step": 10
+  },
+  {
+    "id": "bb-velvet",
+    "sku": "MWI-BB-01",
+    "cat": "Bid Boxes",
+    "title": "Ivory Velvet & Brass Box",
+    "desc": "Velvet-lined rigid bid box with custom brass clasp for mithai and invitation scroll.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrBPsxAYqURCMTs2ns9NeNxw1Js_klnDVE8TB0KAf8Cm2SQYnR1m9lbYit3QHfD-fexiP00fpfeJUpE43Je2Dz9Ows3C-Tb6I1YineDLj6eShFBrm0j7tobTus70NzafE8GcO_dug23hX2FN_5qaaf9ui4CelKY3SUmaJ-xo-J86Br6LMzNJrmdqmUv0b9jPofE9ln2en6Yj8RbL7BaADhFdD48zVRgfd2FCyBWITABtTrggXYuN8qcm2tI8i22wdg",
+    "rate": 4800,
+    "moq": 25,
+    "step": 5
+  },
+  {
+    "id": "bb-walnut",
+    "sku": "MWI-BB-02",
+    "cat": "Bid Boxes",
+    "title": "Heritage Walnut Bid Box",
+    "desc": "Architectural walnut keepsake box featuring a crystal-clear beveled lid.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrB4u1LVaHRdopAD_JCQTWapSzaq52-wMUpMABhV3dmSNEWxcMOv0TWN8wsSrnUImrUvygIR2Pv-nZ5HwRtXbG18bj8R4f2zhIgK3CWQVKrPvTX0UCKlDYgTK4unKMw6ZH_f-8588s1L6qkxYi8FWfKa2d0vC8j57_DT34ewROIw064azrEx5V6ZjOfZdd_rn1WAZTwBi_UWGp2YHmZZigZF6ZYM3wqYRUX3iVFvw4y6y_3Py3daojvE-ZBclhFsZ4lIdQ",
+    "rate": 6200,
+    "moq": 20,
+    "step": 5
+  },
+  {
+    "id": "pc-acrylic",
+    "sku": "MWI-PC-01",
+    "cat": "Premium Cards",
+    "tier": "Premium",
+    "title": "Imperial Hot-Foil Acrylic",
+    "desc": "Frosted 3mm acrylic plate paired with cotton backing and hot-stamped gold borders.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrADY12OWA9rkstemPfuRdtFfXsr4RverYYDhf72sJMi7MJDOtSuVo1JBg9HFC81PphltOQ_diPgz9_P1_XXuhqbZOGFiI3tEk-eG5hoTtrfUYU5WZziDKTnT1zzfnBJfh92B3UwWgihvefKkwiPHmHaS5aH547dLXE79HwBcQBbtfraNCuA3Ba5HXbht9ABv-j2kdE310LPEd5gyKXq2Pzia8idIt_w8KbU_KRYSWkGXdrERuaHNlekbmtxUU0HrNJS",
+    "rate": 2400,
+    "moq": 50,
+    "step": 10
+  },
+  {
+    "id": "pc-zamarud",
+    "sku": "MWI-PC-02",
+    "cat": "Premium Cards",
+    "tier": "Premium",
+    "title": "Zamarud Silk-Foil Pocket",
+    "desc": "Deep espresso pocket-fold jacket housing tiered ivory cards and botanical crest.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrCHmtt20RP_G-Ekh2QQeisry10WSAJNRGMaRYlhIJTjuZ0tWTJCnuESmrASYvW45Cvh9ZcVQkqpnlCGOa6LVkZh4xkeqOM0E51d8zkdHT_Bf7mJrdqelZpDFrwkSXJWtn9y2Bn8I98kdRYUMhk16f4QNTMN_fvXdUsTSptNGA2rzDImHm01WL_4HKf8f-_gdhp3xz-GqMzaKCm9D6eXDTDMd7kQyCozioVjQwB4KcRRF4-pDfpA1ca65W1_2FnRfOqySVUi8w",
+    "rate": 2150,
+    "moq": 50,
+    "step": 10
+  },
+  {
+    "id": "cc-monogram",
+    "sku": "MWI-CC-01",
+    "cat": "Custom Cards",
+    "tier": "Custom",
+    "title": "Bespoke Crest Letterpress",
+    "desc": "Custom-illustrated couple crest die with deep letterpress impression.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrBINzFlVAanlPRh2VGKV-NEoPHEq2M81jXuxr9Z2bwd-etcVH7CSatciUfNKKomTQ8OSjPbQKjVWZ0yt5e_CL22JOwRbLEB-BCzuRZJhDT9gqCIX5V2aaSfDjmgJcoHrFQPrzz7O8Pn12i9nKaf99p2Niv430h1P7CH-OdfJVPQEQAq_NR7y5K6kEVRHqbRE0VMFF-FFqX_cIEEiOAkLncIKyIPnONaYJEQ6cX9Skq9IwNx0ViOHmM-D4sXti3y3Q",
+    "rate": 2950,
+    "moq": 40,
+    "step": 10
+  },
+  {
+    "id": "cc-vellum",
+    "sku": "MWI-CC-02",
+    "cat": "Custom Cards",
+    "tier": "Custom",
+    "title": "Calligraphed Vellum Wrap",
+    "desc": "Bespoke Urdu or English calligraphy on translucent vellum.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrB7cjbAy0-QLDhyAk1yrGYFIjWVC1NsTL-IEEHN64zDKjsu1Cj3wgj5sd79hMidHHKghUq15bh4sSpiLTDmSlovmEKQn0Lte7rI8cTAFKA1HNhehAXSuvqjeO2QaSEZIgHY35oQ9WANT4z_e4EuCtBYiZOIVBXq8PM_WG5vzZkzeTYN6ZlP5MOcUCC9p5rWuqmIgmR4b7bcu0FsvjAA0i3xHI_moECHtIC7aFYeRs3LozqdvbVL8-l2FYY0qu4r_pcCdw",
+    "rate": 2600,
+    "moq": 40,
+    "step": 10
+  },
+  {
+    "id": "nb-noor",
+    "sku": "MWI-NB-01",
+    "cat": "Nikah Booklet Set",
+    "title": "Noor Silk Nikah Booklet",
+    "desc": "Hand-bound ivory raw silk Nikah Nama booklet with gilded feather pen.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrDIuzX0PIIGSOaa5vsAo-ylYgZeAIV5EffR6kxOd5aCeEgDlec_ovWFd2DQrOPvRY4SXvGdU5E1c6bBXIEPvlZjh3E3oar7DnXKzcl7UFWjRoIVi4vig1ePhiY7joh9LfJOoz5R9hBYw81UwkhuXHTaiwQzKXQfgg2ne8wguAPwLHeQID6oUd_zmUTdidV_XK5is_eYHg7Nu7U56MxdCkd2A36YEnU8Ml9L1K_a3p08sUSMoWsXegC9wMbagWE",
+    "rate": 8500,
+    "moq": 1,
+    "step": 1
+  },
+  {
+    "id": "nb-sadaf",
+    "sku": "MWI-NB-02",
+    "cat": "Nikah Booklet Set",
+    "title": "Sadaf Pearl Nikah Set",
+    "desc": "Mother-of-pearl hardcover Nikah booklet in a velvet keepsake case.",
+    "img": "https://lh3.googleusercontent.com/aida/ALJJyrCEDbM24g4KKFCLwXnx1f7BzrC2pgJzdrlgCepTiAAOwA9yNQePwn3OPJUctbq6JlPVdft_QC33Sq3mjymcJUEjrql_y2x5xgfpvwc2E2fWvO1mk9gJ3FgS13WFvcY2sz9SPio5Vd9HccIQuWF-qGqUMelZXUdn1W0nJNQ-0mQbkIWBD_L4Tz2sGR6BKAMZEMir33gP4O-UXu7daVCmHF7YugItQ0OOx6WA1mADn-rk3QgQHDlRpbwCSwwK1WNb",
+    "rate": 11500,
+    "moq": 1,
+    "step": 1
+  }
+]
