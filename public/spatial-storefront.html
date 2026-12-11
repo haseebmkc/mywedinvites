@@ -279,6 +279,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       white-space: nowrap;
       scroll-snap-align: start;
     }
+    #unboxer-boxes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 32px;
+      padding-top: 32px;
+    }
 
     #drawer-backdrop:not(.hidden) ~ #floating-whatsapp-btn,
     #whatsapp-modal.flex ~ #floating-whatsapp-btn {
@@ -293,7 +299,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           "eyebrow eyebrow"
           "title title"
           "description card";
-        gap: 12px;
+        column-gap: 12px;
+        row-gap: 20px;
       }
       #spiral-cat-tabs {
         flex-wrap: nowrap;
@@ -315,9 +322,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         line-height: 1.45;
       }
       #hero-exploded-panel { grid-area: card; width: 100%; gap: 0; }
-      #exploded-stage { height: 170px; max-width: none; }
+      #exploded-stage { height: 170px; max-width: none; transform: scale(0.75); }
       #hero-orbit-ring { width: min(120px, 100%); height: min(120px, 100%); }
       #exploded-rig { width: min(132px, 100%); height: 102px; }
+      #unboxer-boxes-grid {
+        display: flex;
+        gap: 16px;
+        max-width: none;
+        margin: 0 -16px;
+        padding: 16px 16px 24px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+      }
+      #unboxer-boxes-grid::-webkit-scrollbar { display: none; }
+      #unboxer-boxes-grid > .unbox-category-card {
+        flex: 0 0 min(82vw, 300px);
+        scroll-snap-align: start;
+      }
       .orbit-ring-outer,
       .orbit-ring-inner {
         animation: none;
@@ -416,7 +438,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- =================================================================== -->
-    <!-- 2. INTERACTIVE BID BOX CATEGORY UNBOXER (5 COLLECTIONS · 3 ROWS)    -->
+    <!-- 2. THREE COLLECTION BOXES                                          -->
     <!-- =================================================================== -->
     <section id="unboxer" class="bg-light-surface-container-low/75 border-y border-light-outline-variant py-section">
       <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl">
@@ -471,10 +493,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="spiral-cat-tabs" class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter product catalog by category">
             <button type="button" role="tab" aria-selected="true" data-spiral-cat="All" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-espresso-charcoal text-ivory-canvas font-label text-label-md">All Categories</button>
             <button type="button" role="tab" aria-selected="false" data-spiral-cat="Wedding Cards" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Wedding Cards</button>
-            <button type="button" role="tab" aria-selected="false" data-spiral-cat="Bid Boxes" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Bid Boxes</button>
-            <button type="button" role="tab" aria-selected="false" data-spiral-cat="Premium Cards" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Premium Cards</button>
-            <button type="button" role="tab" aria-selected="false" data-spiral-cat="Custom Cards" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Custom Cards</button>
-            <button type="button" role="tab" aria-selected="false" data-spiral-cat="Nikah Booklet Set" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Nikah Booklet Set</button>
+            <button type="button" role="tab" aria-selected="false" data-spiral-cat="Bid Boxes / Nikkah Boxes" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Bid Boxes / Nikkah Boxes</button>
+            <button type="button" role="tab" aria-selected="false" data-spiral-cat="Invitation Wax Stamps" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Invitation Wax Stamps</button>
           </div>
 
           <!-- Interactive Product Orbit Viewport -->
@@ -648,7 +668,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <!-- Dedicated Category Page View (6 Pages behind the 6 Category Boxes) -->
+  <!-- Dedicated Category Page View (Three Collections) -->
   <div id="category-page-view" role="dialog" aria-modal="true" aria-labelledby="cat-page-title" class="fixed inset-0 z-50 hidden bg-ivory-canvas overflow-y-auto overscroll-contain">
     <header class="sticky top-0 z-20 bg-ivory-canvas border-b border-light-outline-variant">
       <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
@@ -668,22 +688,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
-      <!-- 6 Category Page Switcher -->
+      <!-- Collection Page Switcher -->
       <div id="cat-page-tabs" class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Switch category page">
         <button type="button" data-cat-page="All" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-espresso-charcoal text-ivory-canvas font-label text-label-md">All Collections</button>
         <button type="button" data-cat-page="Wedding Cards" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Wedding Cards</button>
-        <button type="button" data-cat-page="Bid Boxes" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Bid Boxes</button>
-        <button type="button" data-cat-page="Premium Cards" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Premium Cards</button>
-        <button type="button" data-cat-page="Custom Cards" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Custom Cards</button>
-        <button type="button" data-cat-page="Nikah Booklet Set" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Nikah Booklet Set</button>
+        <button type="button" data-cat-page="Bid Boxes / Nikkah Boxes" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Bid Boxes / Nikkah Boxes</button>
+        <button type="button" data-cat-page="Invitation Wax Stamps" class="cat-page-tab px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal font-label text-label-md">Invitation Wax Stamps</button>
       </div>
 
       <!-- Category Hero Header -->
       <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
-          <span id="cat-page-eyebrow" class="font-label text-label-md text-light-primary uppercase tracking-wider">Collection Page · 01 of 06</span>
+          <span id="cat-page-eyebrow" class="font-label text-label-md text-light-primary uppercase tracking-wider">Collection Page · 01 of 04</span>
           <h2 id="cat-page-title" class="font-headline text-display-lg-mobile lg:text-headline-lg text-espresso-charcoal">All Collections</h2>
-          <p id="cat-page-desc" class="font-body text-body-md text-light-on-surface-variant max-w-2xl">Explore every handcrafted suite across all five signature collections, complete with transparent PKR pricing and instant selection.</p>
+          <p id="cat-page-desc" class="font-body text-body-md text-light-on-surface-variant max-w-2xl">Explore all three handcrafted collections, complete with transparent PKR pricing and instant selection.</p>
         </div>
         <span id="cat-page-count-badge" class="self-start md:self-auto px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-champagne-gold font-mono text-mono-md text-espresso-charcoal tabular-nums shrink-0">10 Products</span>
       </div>
@@ -949,25 +967,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       } catch (error) {}
 
-      const UNBOX_CATEGORIES = ADMIN_CATEGORIES.map((c, i) => ({
+      const findCategoryImage = (names, fallback) => {
+        const category = ADMIN_CATEGORIES.find(item => names.includes(item.name));
+        return category && category.img ? category.img : fallback;
+      };
+      const COLLECTION_CATEGORIES = [
+        {
+          name: 'Wedding Cards',
+          productCategories: ['Wedding Cards', 'Wedding Invitation Cards', 'Invitation Cards', 'Premium Cards', 'Custom Cards'],
+          sub: 'Wedding Invitations',
+          desc: 'Handcrafted wedding invitations, from elegant cotton cards to custom designs.',
+          img: findCategoryImage(['Wedding Cards'], DEFAULT_CATEGORIES[0].img)
+        },
+        {
+          name: 'Bid Boxes / Nikkah Boxes',
+          productCategories: ['Bid Boxes', 'Bid Box', 'Bid Boxes / Nikkah Boxes', 'Nikah Booklet Set', 'Nikkah Booklet Set', 'Nikah Boxes', 'Nikkah Boxes'],
+          sub: 'Bid & Nikkah Keepsakes',
+          desc: 'Velvet-lined bid boxes and keepsake Nikkah sets for your celebrations.',
+          img: findCategoryImage(['Bid Boxes', 'Nikah Booklet Set', 'Nikkah Boxes'], DEFAULT_CATEGORIES[1].img)
+        },
+        {
+          name: 'Invitation Wax Stamps',
+          productCategories: ['Invitation Wax Stamps', 'Wax Stamps', 'Wax Stamp', 'Wax Seals', 'Wax Seal Stamps', 'Invitation Stamps'],
+          sub: 'Personalized Wax Seals',
+          desc: 'Personalized wax stamps and seals to finish your wedding invitations.',
+          img: findCategoryImage(
+            ['Invitation Wax Stamps', 'Wax Stamps', 'Invitation Stamps'],
+            PRODUCTS.find(product => /wax|stamp|seal/i.test(`${product.title} ${product.desc || ''}`))?.img || DEFAULT_CATEGORIES[0].img
+          )
+        }
+      ];
+
+      const UNBOX_CATEGORIES = COLLECTION_CATEGORIES.map((c, i) => ({
         cat: c.name,
         idx: String(i + 1).padStart(2, '0'),
         title: c.name,
-        sub: c.sub || 'Curated atelier edition',
-        desc: c.desc || 'Handcrafted stationery & keepsakes.',
-        img: c.img || 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw'
+        sub: c.sub,
+        desc: c.desc,
+        img: c.img
       }));
 
       const spiralTabsEl = document.getElementById('spiral-cat-tabs');
       if (spiralTabsEl) {
-        spiralTabsEl.innerHTML = ['All', ...ADMIN_CATEGORIES.map(c => c.name)].map((cName, idx) => `
+        spiralTabsEl.innerHTML = ['All', ...COLLECTION_CATEGORIES.map(c => c.name)].map((cName, idx) => `
           <button type="button" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" data-spiral-cat="${escapeHTML(cName)}" class="spiral-cat-btn px-gutter-md py-1.5 rounded-full ${idx === 0 ? 'bg-espresso-charcoal text-ivory-canvas' : 'bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal'} font-label text-label-md">${escapeHTML(cName === 'All' ? 'All Categories' : cName)}</button>
         `).join('');
       }
 
       const catPageTabsEl = document.getElementById('cat-page-tabs');
       if (catPageTabsEl) {
-        catPageTabsEl.innerHTML = ['All', ...ADMIN_CATEGORIES.map(c => c.name)].map((cName, idx) => `
+        catPageTabsEl.innerHTML = ['All', ...COLLECTION_CATEGORIES.map(c => c.name)].map((cName, idx) => `
           <button type="button" data-cat-page="${escapeHTML(cName)}" class="cat-page-tab px-gutter-md py-1.5 rounded-full ${idx === 0 ? 'bg-espresso-charcoal text-ivory-canvas' : 'bg-light-surface-container-lowest border border-light-outline-variant text-espresso-charcoal'} font-label text-label-md">${escapeHTML(cName === 'All' ? 'All Collections' : cName)}</button>
         `).join('');
       }
@@ -976,11 +1025,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const boxHoverStates = {};
 
       if (unboxGrid) {
-        unboxGrid.innerHTML = UNBOX_CATEGORIES.map((item, i) => {
+        unboxGrid.innerHTML = UNBOX_CATEGORIES.map(item => {
           const isInitOpen = false;
-          const row3Span = (UNBOX_CATEGORIES.length % 2 === 1 && i === UNBOX_CATEGORIES.length - 1) ? 'md:col-span-2 md:w-1/2 md:mx-auto w-full' : '';
           return `
-            <div class="flex flex-col gap-gutter-sm ${row3Span}">
+            <div class="unbox-category-card flex flex-col gap-gutter-sm">
               <div
                 data-unbox-cat="${escapeHTML(item.cat)}"
                 role="button"
@@ -1139,12 +1187,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.querySelectorAll('.spiral-cat-btn').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.spiralCat)));
 
       const CATEGORY_PAGE_META = {
-        'All': { idx: '01 of 06', title: 'All Collections', desc: 'Explore every handcrafted suite across all five signature collections, complete with transparent PKR pricing and instant selection.' },
-        'Wedding Cards': { idx: '02 of 06', title: 'Wedding Cards', desc: 'Browse all available wedding invitations—including cheap rate value cards, signature cotton suites, premium foil acrylics, and bespoke custom cards.' },
-        'Bid Boxes': { idx: '03 of 06', title: 'Bid Boxes', desc: 'Velvet-lined rigid keepsake bid boxes and architectural walnut heirloom cases crafted for mithai and invitation scrolls.' },
-        'Premium Cards': { idx: '04 of 06', title: 'Premium Cards', desc: 'Frosted 3mm acrylic suites and deep espresso pocket-fold editions finished with 24k hot-stamped metallic foil.' },
-        'Custom Cards': { idx: '05 of 06', title: 'Custom Cards', desc: 'Bespoke couple crests, blind letterpress impressions, and hand-calligraphed translucent vellum wraps tailored to your theme.' },
-        'Nikah Booklet Set': { idx: '06 of 06', title: 'Nikah Booklet Set', desc: 'Heirloom raw-silk and mother-of-pearl Nikah Nama booklets paired with gilded signing pens and velvet presentation cases.' }
+        'All': { idx: '01 of 04', title: 'All Collections', desc: 'Explore all three handcrafted collections, complete with transparent PKR pricing and instant selection.' },
+        'Wedding Cards': { idx: '02 of 04', title: 'Wedding Cards', desc: 'Browse handcrafted wedding invitations, from elegant cotton cards to custom designs.' },
+        'Bid Boxes / Nikkah Boxes': { idx: '03 of 04', title: 'Bid Boxes / Nikkah Boxes', desc: 'Discover velvet-lined bid boxes and keepsake Nikkah sets for your celebrations.' },
+        'Invitation Wax Stamps': { idx: '04 of 04', title: 'Invitation Wax Stamps', desc: 'Explore personalized wax stamps and seals to finish your wedding invitations.' }
       };
 
       const catPageView = document.getElementById('category-page-view');
@@ -1167,17 +1213,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function renderCategoryPage(cat) {
-        const customCat = ADMIN_CATEGORIES.find(c => c.name === cat);
-        const totalPages = ADMIN_CATEGORIES.length + 1;
-        const pageNum = cat === 'All' ? 1 : (ADMIN_CATEGORIES.findIndex(c => c.name === cat) + 2);
-        const meta = CATEGORY_PAGE_META[cat] || (customCat
-          ? { idx: String(pageNum).padStart(2, '0') + ' of ' + String(totalPages).padStart(2, '0'), title: customCat.name, desc: customCat.desc || ('Explore curated editions in ' + customCat.name + '.') }
-          : CATEGORY_PAGE_META['All']);
-        const list = cat === 'All'
-          ? PRODUCTS
-          : cat === 'Wedding Cards'
-            ? PRODUCTS.filter(p => p.cat === 'Wedding Cards' || p.cat === 'Premium Cards' || p.cat === 'Custom Cards')
-            : PRODUCTS.filter(p => p.cat === cat);
+        const meta = CATEGORY_PAGE_META[cat] || CATEGORY_PAGE_META['All'];
+        const list = getCollectionProducts(cat);
 
         document.getElementById('cat-page-breadcrumb').textContent = meta.title + ' · Page';
         document.getElementById('cat-page-eyebrow').textContent = 'Collection Page · ' + meta.idx;
@@ -1193,6 +1230,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         const grid = document.getElementById('cat-page-grid');
+        if (!list.length) {
+          grid.innerHTML = '<p role="status" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg font-body text-body-md text-light-on-surface-variant">No products are available in this collection yet.</p>';
+          return;
+        }
         grid.innerHTML = list.map(p => {
           const inCart = cart.find(c => c.id === p.id);
           const qty = inCart ? inCart.qty : p.moq;
@@ -1505,7 +1546,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       function getSpiralList() {
-        return activeSpiralCat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeSpiralCat);
+        return getCollectionProducts(activeSpiralCat);
+      }
+
+      function getCollectionProducts(categoryName) {
+        if (categoryName === 'All') return PRODUCTS;
+        const collection = COLLECTION_CATEGORIES.find(category => category.name === categoryName);
+        if (!collection) return [];
+        const sourceCategories = new Set(collection.productCategories.map(name => name.toLowerCase()));
+        return PRODUCTS.filter(product => sourceCategories.has(String(product.cat || '').trim().toLowerCase()));
       }
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1591,10 +1640,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function renderSpiral() {
         orbitList = getSpiralList();
         const len = orbitList.length;
+        const stage = document.getElementById('spiral-stage');
+        if (!len) {
+          spiralIdx = 0;
+          orbitCards = [];
+          orbitSheens = [];
+          document.getElementById('spiral-counter').textContent = '00 / 00';
+          stage.innerHTML = '<p role="status" class="max-w-sm p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No products are available in this collection yet.</p>';
+          renderCatalogGrid();
+          return;
+        }
         if (spiralIdx >= len) spiralIdx = 0;
         document.getElementById('spiral-counter').textContent = String(spiralIdx + 1).padStart(2, '0') + ' / ' + String(len).padStart(2, '0');
 
-        const stage = document.getElementById('spiral-stage');
         stage.innerHTML = orbitList.map((p, i) => {
           const isSelected = cart.some(c => c.id === p.id);
           const btnClass = isSelected
@@ -1738,8 +1796,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function swipeOrbit(dir) {
+        if (!orbitList.length) return;
         stopAutoOrbit();
-        const len = Math.max(1, orbitList.length);
+        const len = orbitList.length;
         const stepAngle = (Math.PI * 2) / len;
         const nextIdx = (spiralIdx + (dir < 0 ? -1 : 1) + len) % len;
         if (prefersReducedMotion) {
