@@ -279,6 +279,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       filter: drop-shadow(0 4px 8px rgba(110, 13, 43, 0.14));
     }
 
+    @media (max-width: 640px) {
+      .orbit-ring-outer,
+      .orbit-ring-inner {
+        animation: none;
+      }
+      .rose-petal {
+        filter: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1846,7 +1856,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         orbitAutoBtn.title = 'Auto orbit is disabled by your reduced motion setting';
       }
 
-      function tickOrbit() {
+      const animatedUnboxBoxes = Array.from(document.querySelectorAll('.unbox-cat-box'), box => ({
+        cat: box.dataset.unboxCat,
+        rig: box.querySelector('.unbox-box-rig'),
+        sheens: box.querySelectorAll('.unbox-foil-sheen')
+      }));
+      let animationFrameId = null;
+      let lastAnimationFrameAt = 0;
+
+      function tickOrbit(timestamp) {
+        animationFrameId = null;
+        if (document.hidden) return;
+        if (window.innerWidth < 768 && timestamp - lastAnimationFrameAt < 1000 / 30) {
+          animationFrameId = requestAnimationFrame(tickOrbit);
+          return;
+        }
+        lastAnimationFrameAt = timestamp;
         if (!prefersReducedMotion) {
           orbit4DPhase += 0.018;
           if (autoOrbitEnabled && !orbitHovered && orbitList.length > 1) {
@@ -1855,13 +1880,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           currentAngle += (targetAngle - currentAngle) * 0.12;
           smoothNX += (pointerNX - smoothNX) * 0.1;
           smoothNY += (pointerNY - smoothNY) * 0.1;
-          document.querySelectorAll('.unbox-cat-box').forEach((box) => {
-            const cat = box.dataset.unboxCat;
+          animatedUnboxBoxes.forEach(({ cat, rig, sheens }) => {
             const st = boxHoverStates[cat];
             if (!st) return;
             st.sx += (st.nx - st.sx) * 0.1;
             st.sy += (st.ny - st.sy) * 0.1;
-            const rig = box.querySelector('.unbox-box-rig');
             if (rig) {
               const ph = orbit4DPhase + st.phaseOffset;
               const boxRotX = Math.sin(ph * 0.9) * 1.8 - st.sy * 14;
@@ -1870,7 +1893,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               rig.style.transform = `translate3d(0px, ${boxFloatY.toFixed(2)}px, 0px) rotateX(${boxRotX.toFixed(2)}deg) rotateY(${boxRotY.toFixed(2)}deg)`;
             }
             const boxSweep = Math.sin((orbit4DPhase + st.phaseOffset) * 1.05) * 45 + st.sx * 70;
-            box.querySelectorAll('.unbox-foil-sheen').forEach(sh => {
+            sheens.forEach(sh => {
               sh.style.transform = `translateX(${boxSweep.toFixed(1)}%)`;
             });
           });
@@ -1950,7 +1973,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             }
           }
         }
-        if (!prefersReducedMotion) requestAnimationFrame(tickOrbit);
+        if (!prefersReducedMotion) animationFrameId = requestAnimationFrame(tickOrbit);
       }
 
       const petalLayer = document.getElementById('rose-petal-layer');
@@ -2002,7 +2025,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (petalLayer && !prefersReducedMotion) {
         const vw = window.innerWidth || 1280;
         const vh = window.innerHeight || 800;
-        const count = vw < 640 ? 32 : 64;
+        const count = vw < 640 ? 10 : 64;
         for (let i = 0; i < count; i++) {
           const depthTier = i % 3; // 0: far, 1: mid, 2: near
           const scale = depthTier === 0 ? 0.75 + (i % 4) * 0.08 : depthTier === 1 ? 1.05 + (i % 4) * 0.08 : 1.35 + (i % 3) * 0.12;
@@ -2058,7 +2081,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      if (!prefersReducedMotion) requestAnimationFrame(tickOrbit);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        } else if (!prefersReducedMotion && animationFrameId === null) {
+          animationFrameId = requestAnimationFrame(tickOrbit);
+        }
+      });
+
+      if (!prefersReducedMotion && !document.hidden) animationFrameId = requestAnimationFrame(tickOrbit);
 
       document.getElementById('stage-swipe-left').addEventListener('click', e => { e.stopPropagation(); swipeOrbit(-1); });
       document.getElementById('stage-swipe-right').addEventListener('click', e => { e.stopPropagation(); swipeOrbit(1); });
