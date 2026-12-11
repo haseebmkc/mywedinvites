@@ -288,7 +288,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (max-width: 640px) {
       #hero { padding-bottom: 32px; }
       #hero-content-grid {
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        grid-template-areas:
+          "eyebrow eyebrow"
+          "title title"
+          "description card";
         gap: 12px;
       }
       #spiral-cat-tabs {
@@ -297,23 +301,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       #spiral-cat-tabs .spiral-cat-btn { flex: 0 0 auto; }
       #hero-content-grid > * { min-width: 0; }
-      #hero h1 { font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.08; }
-      #hero-description { font-size: 12px; line-height: 1.45; }
-      #exploded-stage { height: 240px; }
-      #hero-orbit-ring { width: min(176px, 100%); height: min(176px, 100%); }
-      #exploded-rig { width: min(150px, 100%); height: 117px; }
-      #exploded-controls { padding: 10px; }
-      #exploded-controls button,
-      #exploded-controls a { padding: 8px; font-size: 11px; }
-      #hero-layer-specs {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        max-width: 100%;
-        overflow-x: auto;
-        scrollbar-width: none;
+      #hero-copy { display: contents; }
+      #hero-eyebrow { grid-area: eyebrow; }
+      #hero h1 {
+        grid-area: title;
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
+        line-height: 1.02;
       }
-      #hero-layer-specs::-webkit-scrollbar { display: none; }
-      #hero-layer-specs > span { flex: 0 0 auto; font-size: 10px; }
+      #hero-description {
+        grid-area: description;
+        align-self: center;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      #hero-exploded-panel { grid-area: card; width: 100%; gap: 0; }
+      #exploded-stage { height: 170px; max-width: none; }
+      #hero-orbit-ring { width: min(120px, 100%); height: min(120px, 100%); }
+      #exploded-rig { width: min(132px, 100%); height: 102px; }
       .orbit-ring-outer,
       .orbit-ring-inner {
         animation: none;
@@ -362,9 +366,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section id="hero" class="max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl pt-gutter-xl pb-section">
       <div id="hero-content-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
-        <!-- Brand Copy & Layer Controls -->
-        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
-          <div class="inline-flex items-center gap-gutter-sm">
+        <!-- Hero Copy -->
+        <div id="hero-copy" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div id="hero-eyebrow" class="inline-flex items-center gap-gutter-sm">
             <span class="w-6 h-px bg-champagne-gold"></span>
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Handcrafted in Pakistan</span>
           </div>
@@ -376,27 +380,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p id="hero-description" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
             Shop handcrafted wedding cards and bidboxes. We serve customers in Pakistan and internationally, with shipping available worldwide.
           </p>
-
-          <!-- Layer Controls -->
-          <div id="exploded-controls" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant paper-shadow-sm flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between">
-              <label for="explode-slider" class="font-label text-label-md text-light-primary">Layer Separation</label>
-              <span id="explode-pct-label" class="font-mono text-mono-md text-espresso-charcoal tabular-nums">75%</span>
-            </div>
-            <input id="explode-slider" type="range" min="0" max="100" value="75" class="w-full accent-light-primary cursor-pointer">
-            <div class="flex flex-wrap gap-gutter-sm">
-              <button id="toggle-explode-btn" type="button" class="px-gutter-lg py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-espresso-charcoal transition-colors duration-state-change">
-                Assemble / Explode
-              </button>
-              <button id="hero-360-btn" type="button" aria-pressed="true" class="px-gutter-md py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-champagne-gold text-espresso-charcoal font-label text-label-md inline-flex items-center gap-1.5 hover:bg-light-surface-container-low transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">360</span>
-                <span id="hero-360-label">360° Spin: On</span>
-              </button>
-              <a href="#catalog" class="px-gutter-md py-2.5 rounded-DEFAULT border border-light-outline-variant text-espresso-charcoal font-label text-label-md hover:border-champagne-gold transition-colors duration-state-change">
-                Browse Catalog
-              </a>
-            </div>
-          </div>
         </div>
 
         <!-- Interactive 3D Layer Stack -->
@@ -427,13 +410,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
-            <div id="hero-layer-specs" class="flex flex-wrap items-center justify-center gap-gutter-sm">
-              <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">01 · 600gsm Envelope</span>
-              <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">02 · 180gsm Vellum</span>
-              <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">03 · 24k Foil Plate</span>
-              <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">04 · Arch Insert</span>
-              <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-espresso-charcoal">05 · Brass Wax Seal</span>
-            </div>
           </div>
         </div>
       </div>
@@ -909,20 +885,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return result;
       }
 
-      // 5D 360° Exploded View Scrubber & Gyroscopic Stage
-      const slider = document.getElementById('explode-slider');
-      const pctLabel = document.getElementById('explode-pct-label');
+      // Animated 3D exploded card stage
       const layers = document.querySelectorAll('.exploded-layer');
       const heroRig = document.getElementById('exploded-rig');
       const heroStage = document.getElementById('exploded-stage');
       const heroOrbitRing = document.getElementById('hero-orbit-ring');
       const heroSheens = document.querySelectorAll('.hero-foil-sheen');
-      const hero360Btn = document.getElementById('hero-360-btn');
-      const hero360Label = document.getElementById('hero-360-label');
 
-      let explodeTargetPct = 75;
-      let explodeCurrentPct = 75;
-      let hero360Enabled = true;
+      const heroExplosion = 0.75;
       let heroSpinDeg = -28;
       let heroHovered = false;
       let heroDragging = false;
@@ -932,23 +902,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let heroSmoothNX = 0;
       let heroSmoothNY = 0;
 
-      function applyExplosion(pct) {
-        explodeTargetPct = pct;
-        pctLabel.textContent = pct + '%';
-      }
-      slider.addEventListener('input', e => applyExplosion(Number(e.target.value)));
-      document.getElementById('toggle-explode-btn').addEventListener('click', () => {
-        const next = Number(slider.value) > 40 ? 0 : 95;
-        slider.value = next;
-        applyExplosion(next);
-      });
-      if (hero360Btn) {
-        hero360Btn.addEventListener('click', () => {
-          hero360Enabled = !hero360Enabled;
-          hero360Btn.setAttribute('aria-pressed', hero360Enabled ? 'true' : 'false');
-          hero360Label.textContent = hero360Enabled ? '360° Spin: On' : '360° Spin: Off';
-        });
-      }
       if (heroStage) {
         heroStage.addEventListener('pointerenter', () => { heroHovered = true; });
         heroStage.addEventListener('pointerleave', () => {
@@ -975,8 +928,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
       }
-      applyExplosion(75);
-
       // Interactive Bid Boxes synced with 5D Circular Orbit, Category Pages & Admin Console
       const DEFAULT_CATEGORIES = [
         { name: 'Wedding Cards', sub: 'Envelope & sheet glide', desc: '600gsm cotton & Mughal arch-cut wedding invitations.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLVBvV8vYaB9Rxa2wM2Fqnze2eMrfYMvhqWbfiq64cxxeN5gjd53kTM4zj857DAr7pwQJwWNuaOYeSLgkAxmh2FZ_9x9oNjnztOCQ5heGdg28KwF5zw1lS5MPYac5IsFPRIVx6Aln4_jcSFdpliikFDbo7ICPgSVHsb-_LYFhePKE7bpmnP1VlQB_Y9uZdSMJ_fuWI-3OGoOmrfMuVTlXecwP3jAaqKfOm8ItBvqCJBKLPA93xT8bWEEPYhw' },
@@ -1877,10 +1828,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
 
           if (heroRig) {
-            explodeCurrentPct += (explodeTargetPct - explodeCurrentPct) * 0.14;
             heroSmoothNX += (heroPointerNX - heroSmoothNX) * 0.1;
             heroSmoothNY += (heroPointerNY - heroSmoothNY) * 0.1;
-            if (hero360Enabled && !heroDragging && !heroHovered) {
+            if (!heroDragging && !heroHovered) {
               heroSpinDeg = (heroSpinDeg + 0.42) % 360;
             }
             const heroRotX = 52 + Math.sin(orbit4DPhase * 0.8) * 6 - heroSmoothNY * 16;
@@ -1892,12 +1842,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               heroOrbitRing.style.transform = `translateZ(-90px) rotateX(${(64 - heroSmoothNY * 10).toFixed(2)}deg) rotateY(${(heroSmoothNX * 12).toFixed(2)}deg) rotateZ(${(-heroSpinDeg * 0.65).toFixed(2)}deg)`;
             }
 
-            const f = explodeCurrentPct / 100;
             const offsets = [-60, -15, 30, 75, 130];
             layers.forEach((el, i) => {
               const wave = Math.sin(orbit4DPhase * 1.15 + i * 0.85) * 4.5;
-              const z = offsets[i] * f + wave;
-              const y = -offsets[i] * 0.35 * f;
+              const z = offsets[i] * heroExplosion + wave;
+              const y = -offsets[i] * 0.35 * heroExplosion;
               const microTilt = Math.cos(orbit4DPhase * 0.95 + i * 0.7) * 2.2;
               const prefix = i === 4 ? 'translate(-50%, -50%) ' : '';
               el.style.transform = `${prefix}translateZ(${z.toFixed(1)}px) translateY(${y.toFixed(1)}px) rotateX(${microTilt.toFixed(2)}deg)`;
