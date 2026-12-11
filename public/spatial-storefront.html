@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>wedinvites | Wedding Cards in Pakistan</title>
-  <meta name="description" content="Shop wedding cards and bidboxes in Pakistan. wedinvites serves local and international customers, with shipping available worldwide.">
+  <meta name="description" content="Shop wedding cards and bidboxes in Pakistan. wedinvites serves customers in Pakistan and internationally.">
   <link rel="canonical" href="https://www.mywedinvites.com/spatial-storefront.html">
   <meta property="og:title" content="wedinvites | Wedding Cards in Pakistan">
   <meta property="og:description" content="Wedding cards and bidboxes from Pakistan, serving local and international customers with worldwide shipping.">
@@ -156,61 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       transform-style: preserve-3d;
       will-change: transform;
     }
-    /* 2. Elegant 3D Hinged Bid Box Opening */
-    .bid-box-stage {
-      perspective: 1400px;
-      transform-style: preserve-3d;
-    }
-    .bid-box-lid {
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .bid-box-opened .bid-box-lid {
-      transform: rotateX(-124deg);
-    }
-    .bid-box-lid-face,
-    .bid-box-lid-inner {
-      backface-visibility: hidden;
-    }
-    .bid-box-lid-inner {
-      transform: rotateX(180deg);
-    }
-    .bid-flap-left {
-      transform-origin: left center;
-      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 520ms ease 160ms;
-      will-change: transform, opacity;
-    }
-    .bid-flap-right {
-      transform-origin: right center;
-      transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 520ms ease 160ms;
-      will-change: transform, opacity;
-    }
-    .bid-box-opened .bid-flap-left {
-      transform: rotateY(-82deg);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .bid-box-opened .bid-flap-right {
-      transform: rotateY(82deg);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .bid-box-5d-rig {
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .bid-box-tray {
-      transform: translate3d(0, 10px, 0) scale(0.96);
-      transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
-      will-change: transform;
-    }
-    .bid-box-opened .bid-box-tray {
-      transform: translate3d(0, -2px, 24px) scale(1);
-    }
-
-    /* 3. 5D Circular Spatial Orbit Gallery */
+    /* 2. 5D Circular Spatial Orbit Gallery */
     .spiral-viewport {
       perspective: 1600px;
       transform-style: preserve-3d;
@@ -258,7 +204,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .orbit-ring-inner { animation: orbitRingCounter 20s linear infinite; will-change: transform; }
     .orbit-4d-active { animation: orbit4DBreathe 4.4s ease-in-out infinite; }
 
-    /* 4. Whole-Page Detailed 3D Rose Petal Shower */
+    /* 3. Whole-Page Detailed 3D Rose Petal Shower */
     .rose-petal {
       position: absolute;
       top: 0;
@@ -284,6 +230,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       column-gap: 24px;
       row-gap: 32px;
       padding-top: 32px;
+    }
+    .collection-box {
+      overflow: hidden;
+      border: 2px solid #F4C430;
+      border-radius: 16px;
+      background: #6E0D2B;
+      box-shadow: 0 20px 44px -12px rgba(28, 25, 23, 0.14), 0 4px 12px -2px rgba(28, 25, 23, 0.06);
+    }
+    .collection-product-window {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      background: #FFEBF1;
+    }
+    .collection-product-track,
+    .collection-product-group {
+      display: flex;
+      height: 100%;
+      width: max-content;
+    }
+    .collection-product-track {
+      animation: collectionProductSlide var(--slide-duration, 24s) linear infinite;
+      will-change: transform;
+    }
+    .collection-product-group {
+      gap: 12px;
+      padding-right: 12px;
+    }
+    .collection-product-slide {
+      flex: 0 0 220px;
+      height: 100%;
+      overflow: hidden;
+      background: #FFDCE7;
+    }
+    .collection-product-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .collection-product-window:hover .collection-product-track {
+      animation-play-state: paused;
+    }
+    @keyframes collectionProductSlide {
+      to { transform: translateX(-50%); }
+    }
+    .collection-product-empty {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #7D3248;
+      font: 500 13px/1.5 "Proza Libre", sans-serif;
+      text-align: center;
     }
 
     #drawer-backdrop:not(.hidden) ~ #floating-whatsapp-btn,
@@ -326,20 +326,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #hero-orbit-ring { width: min(120px, 100%); height: min(120px, 100%); }
       #exploded-rig { width: min(132px, 100%); height: 102px; }
       #unboxer-boxes-grid {
-        display: flex;
-        gap: 16px;
-        max-width: none;
-        margin: 0 -16px;
-        padding: 16px 16px 24px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        scroll-snap-type: x mandatory;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 16px 0 0;
       }
-      #unboxer-boxes-grid::-webkit-scrollbar { display: none; }
       #unboxer-boxes-grid > .unbox-category-card {
-        flex: 0 0 min(82vw, 300px);
-        scroll-snap-align: start;
+        width: 70%;
+        margin-inline: auto;
       }
+      .collection-product-window { height: 126px; }
+      .collection-product-slide { flex-basis: 154px; }
       .orbit-ring-outer,
       .orbit-ring-inner {
         animation: none;
@@ -355,6 +351,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         transition-duration: 0.01ms !important;
       }
       #rose-petal-layer { display: none; }
+      .collection-product-track { animation: none; }
     }
   </style>
 </head>
@@ -400,7 +397,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </h1>
 
           <p id="hero-description" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-            Shop handcrafted wedding cards and bidboxes. We serve customers in Pakistan and internationally, with shipping available worldwide.
+            Shop handcrafted wedding cards and bidboxes. We serve customers in Pakistan and internationally.
           </p>
         </div>
 
@@ -452,8 +449,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div id="unboxer-boxes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-16 pt-16 max-w-[1060px] mx-auto">
-          <!-- Rendered by JS for 5 categories across 3 rows -->
+          <!-- Rendered from products in each collection -->
         </div>
+
+        <aside class="max-w-[1060px] mx-auto mt-gutter-xl rounded-lg border-2 border-champagne-gold bg-espresso-charcoal p-gutter-lg sm:p-gutter-xl text-ivory-canvas paper-shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-champagne-gold uppercase tracking-widest">Custom Design Service</span>
+            <h3 class="font-headline text-headline-md text-ivory-canvas">Looking for a custom wedding card?</h3>
+            <p class="font-body text-body-md text-ivory-canvas/85">Share your style and wording with our team, and we’ll help create an invitation made for your celebration.</p>
+          </div>
+          <a data-custom-card-whatsapp href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-champagne-gold px-gutter-lg py-3 font-label text-label-md text-espresso-charcoal hover:bg-ivory-canvas transition-colors duration-state-change">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true" focusable="false">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Order a Custom Card
+          </a>
+        </aside>
       </div>
     </section>
 
@@ -864,6 +875,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const formatPKR = n => 'PKR ' + n.toLocaleString('en-PK');
       const WHATSAPP_NUMBER = '923204450966';
       const createWhatsAppUrl = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const customCardWhatsappLink = document.querySelector('[data-custom-card-whatsapp]');
+      if (customCardWhatsappLink) {
+        customCardWhatsappLink.href = createWhatsAppUrl("Hello wedinvites, I'd like to discuss a custom wedding card design.");
+      }
       function openWhatsAppMessage(message) {
         const whatsappWindow = window.open(createWhatsAppUrl(message), '_blank');
         if (whatsappWindow) whatsappWindow.opener = null;
@@ -1022,81 +1037,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       const unboxGrid = document.getElementById('unboxer-boxes-grid');
-      const boxHoverStates = {};
 
       if (unboxGrid) {
         unboxGrid.innerHTML = UNBOX_CATEGORIES.map(item => {
-          const isInitOpen = false;
+          const products = getCollectionProducts(item.cat).filter(product => product.img);
+          const renderSlides = isDuplicate => products.map(product => `
+            <div class="collection-product-slide">
+              <img src="${escapeHTML(product.img)}" alt="${isDuplicate ? '' : escapeHTML(product.title)}" loading="lazy" decoding="async">
+            </div>
+          `).join('');
+          const productPreview = products.length > 1
+            ? `<div class="collection-product-track" style="--slide-duration: ${Math.max(14, products.length * 4)}s"><div class="collection-product-group">${renderSlides(false)}</div><div class="collection-product-group" aria-hidden="true">${renderSlides(true)}</div></div>`
+            : products.length === 1
+              ? `<div class="collection-product-group is-static">${renderSlides(false)}</div>`
+              : '<div class="collection-product-empty">New products coming soon</div>';
           return `
             <div class="unbox-category-card flex flex-col gap-gutter-sm">
               <div
                 data-unbox-cat="${escapeHTML(item.cat)}"
                 role="button"
                 tabindex="0"
-                aria-label="Unbox ${escapeHTML(item.title)}"
-                class="unbox-cat-box bid-box-stage ${isInitOpen ? 'bid-box-opened' : ''} w-full cursor-pointer rounded-lg relative select-none"
+                aria-pressed="false"
+                aria-label="View ${escapeHTML(item.title)} products in the catalog"
+                class="unbox-cat-box collection-box w-full cursor-pointer select-none"
               >
-                <div class="unbox-box-rig bid-box-5d-rig relative">
-                  <!-- Base Rigid Keepsake Box -->
-                  <div class="relative rounded-lg bg-espresso-charcoal p-2.5 border-2 ${isInitOpen ? 'border-champagne-gold' : 'border-champagne-gold/70'} paper-shadow-lg transition-colors duration-state-change">
-                    <!-- Rising Velvet Tray -->
-                    <div class="bid-box-tray relative rounded-md bg-light-surface-container-lowest border border-champagne-gold/50 p-gutter-sm flex flex-col gap-gutter-xs">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="font-label text-label-md text-light-primary truncate">${escapeHTML(item.sub)}</span>
-                        <span class="font-mono text-body-sm text-light-on-surface-variant tabular-nums shrink-0">${escapeHTML(item.idx)}</span>
-                      </div>
-                      <div class="grid grid-cols-12 gap-gutter-xs items-center text-left bg-light-surface-container-low rounded-DEFAULT border border-light-outline-variant p-2">
-                        <div class="col-span-5 h-20 rounded-sm overflow-hidden relative">
-                          <img src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                          <div class="unbox-foil-sheen card-foil-sheen absolute inset-0"></div>
-                        </div>
-                        <div class="col-span-7 flex flex-col gap-0.5 min-w-0">
-                          <h3 class="font-headline text-title-md text-espresso-charcoal truncate">${escapeHTML(item.title)}</h3>
-                          <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2">${escapeHTML(item.desc)}</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Parting Vellum Tissue Flaps -->
-                    <div aria-hidden="true" class="bid-flap-left absolute inset-y-2.5 left-2.5 w-1/2 rounded-l-md bg-ivory-canvas border-y border-l border-champagne-gold/60 flex items-center justify-end pr-2.5 pointer-events-none z-10 paper-shadow-sm">
-                      <span class="w-3.5 h-7 rounded-l-full border border-champagne-gold/70 bg-champagne-gold/15"></span>
-                    </div>
-                    <div aria-hidden="true" class="bid-flap-right absolute inset-y-2.5 right-2.5 w-1/2 rounded-r-md bg-ivory-canvas border-y border-r border-champagne-gold/60 flex items-center justify-start pl-2.5 pointer-events-none z-10 paper-shadow-sm">
-                      <span class="w-3.5 h-7 rounded-r-full border border-champagne-gold/70 bg-champagne-gold/15"></span>
-                    </div>
-                  </div>
-
-                  <!-- 3D Hinged Keepsake Lid -->
-                  <div aria-hidden="true" class="bid-box-lid absolute inset-0 rounded-lg z-20 pointer-events-none">
-                    <!-- Exterior Velvet Face -->
-                    <div class="bid-box-lid-face absolute inset-0 rounded-lg bg-espresso-charcoal border-2 border-champagne-gold p-2.5 paper-shadow-lg overflow-hidden">
-                      <div class="w-full h-full rounded-md border border-champagne-gold/40 flex flex-col items-center justify-center gap-1.5 px-3 text-center relative">
-                        <span class="w-auto h-9 px-2 rounded-full bg-champagne-gold/15 border border-champagne-gold flex items-center justify-center font-label text-label-sm text-champagne-gold whitespace-nowrap">wedinvites</span>
-                        <span class="font-headline text-title-md text-champagne-gold tracking-wide">${escapeHTML(item.title)}</span>
-                        <span class="font-label text-label-md text-ivory-canvas/85 uppercase tracking-wider">${escapeHTML(item.sub)}</span>
-                        <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-12 h-2.5 rounded-b-sm bg-champagne-gold border border-espresso-charcoal"></span>
-                      </div>
-                      <div class="unbox-foil-sheen card-foil-sheen absolute inset-0"></div>
-                    </div>
-                    <!-- Interior Ivory Silk Lining -->
-                    <div class="bid-box-lid-inner absolute inset-0 rounded-lg bg-ivory-canvas border-2 border-champagne-gold p-2.5 flex flex-col items-center justify-center gap-1.5 paper-shadow-sm overflow-hidden">
-                      <span class="font-label text-label-md text-light-primary uppercase tracking-widest">Silk-Lined Keepsake Lid</span>
-                      <div class="w-20 h-px bg-champagne-gold/60"></div>
-                      <span class="font-headline italic text-title-md text-espresso-charcoal">${escapeHTML(item.title)}</span>
-                      <div class="unbox-foil-sheen card-foil-sheen absolute inset-0"></div>
-                    </div>
-                  </div>
+                <div class="collection-product-window">
+                  ${productPreview}
+                  <span class="absolute left-3 top-3 rounded-full border border-champagne-gold bg-espresso-charcoal/90 px-2.5 py-1 font-mono text-body-sm text-champagne-gold">${escapeHTML(item.idx)}</span>
+                </div>
+                <div class="p-gutter-md sm:p-gutter-lg">
+                  <span class="font-label text-label-sm text-champagne-gold uppercase tracking-widest">${escapeHTML(item.sub)}</span>
+                  <h3 class="mt-1 font-headline text-title-lg text-ivory-canvas">${escapeHTML(item.title)}</h3>
+                  <p class="mt-1 font-body text-body-sm text-ivory-canvas/85">${escapeHTML(item.desc)}</p>
                 </div>
               </div>
 
-              <!-- Box Action Bar -->
-              <div class="flex items-center justify-between gap-2 px-1">
-                <button type="button" data-unbox-toggle="${escapeHTML(item.cat)}" class="unbox-toggle-btn px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-espresso-charcoal hover:border-champagne-gold transition-colors duration-state-change inline-flex items-center gap-1.5">
-                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">package_2</span>
-                  <span>${isInitOpen ? 'Close Lid' : 'Unbox'}</span>
-                </button>
-                <button type="button" data-unbox-page="${escapeHTML(item.cat)}" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-primary hover:border-champagne-gold transition-colors duration-state-change inline-flex items-center gap-1">
-                  <span>Open Page</span>
+              <div class="flex justify-center">
+                <button type="button" data-unbox-page="${escapeHTML(item.cat)}" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-primary hover:border-champagne-gold transition-colors duration-state-change inline-flex items-center gap-1">
+                  <span>Browse Collection</span>
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
                 </button>
               </div>
@@ -1122,9 +1100,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         document.querySelectorAll('.unbox-cat-box').forEach(box => {
           const isMatch = box.dataset.unboxCat === cat;
-          box.classList.toggle('bid-box-opened', isMatch);
-          const toggleBtn = document.querySelector(`[data-unbox-toggle="${box.dataset.unboxCat}"] span:last-child`);
-          if (toggleBtn) toggleBtn.textContent = isMatch ? 'Close Lid' : 'Unbox';
+          box.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
         });
 
         const list = getSpiralList();
@@ -1134,43 +1110,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderSpiral();
       }
 
-      document.querySelectorAll('.unbox-cat-box').forEach((box, idx) => {
+      document.querySelectorAll('.unbox-cat-box').forEach(box => {
         const cat = box.dataset.unboxCat;
-        boxHoverStates[cat] = { nx: 0, ny: 0, sx: 0, sy: 0, phaseOffset: idx * 0.7 };
-        box.addEventListener('click', () => {
-          if (box.classList.contains('bid-box-opened') && activeSpiralCat === cat) {
-            openCategoryPage(cat);
-          } else {
-            setCategory(cat);
-          }
-        });
+        box.addEventListener('click', () => setCategory(cat));
         box.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            setCategory(cat);
-          }
-        });
-        box.addEventListener('pointermove', (e) => {
-          if (window.innerWidth < 1024 || e.pointerType !== 'mouse') return;
-          const r = box.getBoundingClientRect();
-          boxHoverStates[cat].nx = (e.clientX - r.left) / r.width - 0.5;
-          boxHoverStates[cat].ny = (e.clientY - r.top) / r.height - 0.5;
-        });
-        box.addEventListener('pointerleave', () => {
-          boxHoverStates[cat].nx = 0;
-          boxHoverStates[cat].ny = 0;
-        });
-      });
-
-      document.querySelectorAll('[data-unbox-toggle]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cat = btn.dataset.unboxToggle;
-          const box = document.querySelector(`.unbox-cat-box[data-unbox-cat="${cat}"]`);
-          if (!box) return;
-          if (box.classList.contains('bid-box-opened')) {
-            box.classList.remove('bid-box-opened');
-            btn.querySelector('span:last-child').textContent = 'Unbox';
-          } else {
             setCategory(cat);
           }
         });
@@ -1844,11 +1789,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (Math.abs(dx) > 40) swipeOrbit(dx > 0 ? -1 : 1);
       }, { passive: true });
 
-      const animatedUnboxBoxes = Array.from(document.querySelectorAll('.unbox-cat-box'), box => ({
-        cat: box.dataset.unboxCat,
-        rig: box.querySelector('.unbox-box-rig'),
-        sheens: box.querySelectorAll('.unbox-foil-sheen')
-      }));
       let animationFrameId = null;
       let lastAnimationFrameAt = 0;
 
@@ -1868,24 +1808,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           currentAngle += (targetAngle - currentAngle) * 0.12;
           smoothNX += (pointerNX - smoothNX) * 0.1;
           smoothNY += (pointerNY - smoothNY) * 0.1;
-          animatedUnboxBoxes.forEach(({ cat, rig, sheens }) => {
-            const st = boxHoverStates[cat];
-            if (!st) return;
-            st.sx += (st.nx - st.sx) * 0.1;
-            st.sy += (st.ny - st.sy) * 0.1;
-            if (rig) {
-              const ph = orbit4DPhase + st.phaseOffset;
-              const boxRotX = Math.sin(ph * 0.9) * 1.8 - st.sy * 14;
-              const boxRotY = Math.cos(ph * 0.7) * 2.2 + st.sx * 16;
-              const boxFloatY = Math.sin(ph * 0.85) * 3.5;
-              rig.style.transform = `translate3d(0px, ${boxFloatY.toFixed(2)}px, 0px) rotateX(${boxRotX.toFixed(2)}deg) rotateY(${boxRotY.toFixed(2)}deg)`;
-            }
-            const boxSweep = Math.sin((orbit4DPhase + st.phaseOffset) * 1.05) * 45 + st.sx * 70;
-            sheens.forEach(sh => {
-              sh.style.transform = `translateX(${boxSweep.toFixed(1)}%)`;
-            });
-          });
-
           if (heroRig) {
             heroSmoothNX += (heroPointerNX - heroSmoothNX) * 0.1;
             heroSmoothNY += (heroPointerNY - heroSmoothNY) * 0.1;
